@@ -64,7 +64,7 @@ football-prematch-ml-research/
 
 ### Baseline notebook
 
-`take_home.ipynb` служит неизменяемой точкой отсчёта: показывает исходный baseline, декабрьскую валидацию и ожидаемый output contract. Результат его воспроизведения регистрируется как E000.
+`take_home.ipynb` служит неизменяемой точкой отсчёта: показывает исходный baseline, декабрьскую валидацию и ожидаемый output contract. Результат его воспроизведения регистрируется как E000. Сохранённые outputs EDA находятся вне каталога notebooks; E000 запускает неизменённые Python-ячейки через scripts/run_e000.py; декабрьские metrics хранятся отдельно до lock.
 
 ### Final solution notebook
 

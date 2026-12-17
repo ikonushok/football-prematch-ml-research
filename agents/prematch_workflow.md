@@ -31,7 +31,7 @@ synchronization, and final notebook packaging.
 | `requirements.txt` | minimal and sufficient for a clean CPU run |
 | External-data downloader | only if external data is used; timestamped, reproducible, graceful fallback |
 | Short report | done/worked/failed/why, backed by registered evidence |
-| Optional branches E006-E010 | explicit status: tested, rejected, blocked, or not claimed |
+| Research branches E006-E010 | explicit status: tested, rejected, blocked, or not claimed; E010 mandatory for research |
 | Runtime and resources | measured, with safe margin below employer limits |
 
 ## Checklist
@@ -78,7 +78,7 @@ synchronization, and final notebook packaging.
 - Stop before modifying the original employer notebook or data.
 - Stop before using spring labels for selection, current-match events, future
   aggregates, global preprocessing, or refitting inside evaluation.
-- Stop an optional branch when its prerequisites, stable gain, runtime, or
+- Stop a research branch when its prerequisites, stable gain, runtime, or
   reproducibility contract are not met; record the status instead of forcing
   it into the final solution.
 - Stop before adding a dependency, new agent, third notebook, or mandatory

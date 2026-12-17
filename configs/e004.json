@@ -1,0 +1,22 @@
+{
+  "experiment_id": "E004",
+  "availability_delay_hours": 3,
+  "alpha": 0.1,
+  "baseline_experiment": "E003",
+  "folds": [
+    {"id": "F1", "start": "2025-03-01", "end": "2025-06-01"},
+    {"id": "F2", "start": "2025-06-01", "end": "2025-09-01"},
+    {"id": "F3", "start": "2025-09-01", "end": "2025-12-01"}
+  ],
+  "variants": [
+    {"id": "e003_control", "include_venue": false, "half_life_days": null},
+    {"id": "venue_only", "include_venue": true, "half_life_days": null},
+    {"id": "decay_90", "include_venue": false, "half_life_days": 90},
+    {"id": "decay_180", "include_venue": false, "half_life_days": 180},
+    {"id": "venue_decay_90", "include_venue": true, "half_life_days": 90},
+    {"id": "venue_decay_180", "include_venue": true, "half_life_days": 180}
+  ],
+  "locked_holdout": {"read": false},
+  "spring": {"read": false},
+  "selection": {"metric_tolerance": 0.05, "tie_break": "simpler_variant_then_shorter_half_life"}
+}

@@ -10,15 +10,15 @@
 |---|---|---|---|---|
 | L01 | target leakage | голы/угловые текущего core match в features | явный target denylist | assert columns + mutation test |
 | L02 | current-row rolling leakage | rolling без `shift(1)` | online state или shift внутри team chronology | synthetic two-match test |
-| L03 | future rows in aggregates | group mean по полной таблице | fit/aggregate на `kickoff < t` | compare offline vs online calculation |
+| L03 | future rows in aggregates | group mean по полной таблице | fit/aggregate на `availability_time < t` | compare offline vs online calculation |
 | L04 | simultaneous-match leakage | update после первого матча одинакового kickoff | predict whole timestamp batch first | equal-time fixture test |
 | L05 | train/test overlap | test rows попадают в `Take`/concat train | match_id set disjointness | set intersection assert |
 | L06 | core/open duplication | одна игра дважды через `core_matches` и `open_matches` | canonical deduplication по `match_id` | uniqueness and source-priority test |
-| L07 | future H2H | фильтр только по season, не по kickoff | strict `past_time < current_time` | handcrafted future-removal test |
+| L07 | future H2H | фильтр только по season, не по kickoff | strict `availability_time < kickoff` | handcrafted future-removal test |
 | L08 | global preprocessing | median/IQR/scaler по всему dataset | estimator fitted per training fold | inspect fitted sample IDs |
 | L09 | future standings | final season table как pre-match feature | reconstruct standings online | compare round-1 standings with priors |
 | L10 | future rating | ranking snapshot после kickoff | backward as-of join | assert source timestamp |
-| L11 | odds/lineup timing | closing odds или confirmed lineup после prediction mode | source timestamp + mode contract | maximum joined timestamp check |
+| L11 | forbidden odds / external timing | любые bookmaker odds; lineup после prediction mode | denylist odds + source availability contract | source audit + maximum joined timestamp check |
 | L12 | event leakage | events текущего матча используются для него же | aggregate only completed prior matches | remove current match and compare |
 | L13 | event vocabulary leakage | rare-code selection/mapping по validation labels | fit vocabulary/mapping on train only | unseen-code fixture |
 | L14 | imputation leakage | medians до internal validation split | pipeline fit only on train | expected median unit test |
@@ -68,6 +68,12 @@ FeatureState.update(completed_match)
 8. Evaluation падает при попытке вызвать model fit.
 9. Output IDs в точности совпадают с core IDs.
 
-## 7. Статус
+## 7. Фактические наблюдения EDA
 
-Методологический аудит сформирован. Фактический field-level audit заблокирован до появления оригинальных Parquet и notebook. Ни один риск нельзя считать закрытым только на основании документа — для закрытия требуется соответствующий тест на реальной схеме.
+- L05/L06: уникальность core/open, subset и непересечение диагностических fold IDs подтверждены статически; pipeline tests ещё не запускались.
+- L04/L18: 84 совпадения kickoff одной команды, 275 соседних пар с интервалом <=2 ч, 455 <=3 ч и 1 697 <=24 ч. Оригинальный `shift(1)` недостаточен; строгое availability для истории и fit обязательно.
+- L12/L13/L18: в development конечная метка event_time позже kickoff более чем на 24 ч у 0/41/1112 матчей feed1/2/3. event_time/clock_time не доказывают publication time; глобальные event duplicates не проверены.
+- L01/L11: raw targets, stats/extra_time и все текущие события — denylist; odds запрещены.
+- L16: декабрьские model metrics E000 сохраняются отдельно и не просматриваются до фиксации модели.
+
+Вердикт temporal reviewer: HOLD (L18), остальные L01–L17 не закрыты на уровне реализации; диагностические результаты не равны PASS тестам. Лаги 3/24 ч — sensitivity scenarios, не доказанная гарантия. Условия закрытия: availability ledger с подтверждённым временем или явно обоснованным консервативным допущением/оговоркой и delayed-match fixtures; строгие as-of, equal-time, mutation, future invariance, frozen-fit и output tests. Если доступность не установлена, не включать соответствующий источник в строгий pipeline.

@@ -14,7 +14,9 @@
 | H08 | Для угловых negative binomial превосходит Poisson при устойчивой сверхдисперсии. | Yip et al. (2024); `sport-prediction` | variance-to-mean близко к 1 или NB не улучшает deviance/MAE |
 | H09 | Frozen model с последовательным обновлением feature state лучше полностью замороженных на cutoff features. | dynamic states Koopman & Lit; правило работодателя | online state не улучшает folds или создаёт timing ambiguity |
 | H10 | Bivariate dependence не оправдает сложность как основной метод expectations. | слабый OOS вклад covariance в Koopman & Lit | значимый повторяемый gain по target и total metrics при допустимом runtime |
-| H11 | Odds могут быть сильнейшим внешним признаком, но operational risk делает их optional. | Yip et al.; Yeung et al.; Hubáček et al.; `penaltyblog` | источник не даёт point-in-time timestamps/downloader/fallback |
+| H11 | Исходная odds-гипотеза запрещена ТЗ; исключена без эксперимента. E010: только разрешённые внешние данные при доказанной availability. | оригинальный README_RU.md; литература остаётся историческим источником | нет допустимого timestamp/downloader/fallback или устойчивого gain |
 | H12 | Ансамбль полезен только при разнокоррелированных fold-stable errors. | portfolio/ensemble отрицательные результаты Hubáček et al.; `tikaml` | нет устойчивого paired gain над лучшим компонентом |
 
 Формальные эксперименты, метрики принятия и порядок проверки описаны в `experiments/hypotheses.md` и `experiments/experiment_log.csv`.
+
+Статус после EDA: H01–H10/H12 — не проверены модельными экспериментами; описательные наблюдения см. docs/research_report.md. H11 в исходной формулировке запрещена.

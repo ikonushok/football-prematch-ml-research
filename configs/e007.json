@@ -1,0 +1,15 @@
+{
+  "experiment_id": "E007",
+  "availability_delay_hours": 3,
+  "baseline_experiment": "E005",
+  "seed": 42,
+  "folds": [
+    {"id": "F1", "start": "2025-03-01", "end": "2025-06-01"},
+    {"id": "F2", "start": "2025-06-01", "end": "2025-09-01"},
+    {"id": "F3", "start": "2025-09-01", "end": "2025-12-01"}
+  ],
+  "model": {"alpha": 0.1, "l2_regularization": 1.0, "max_iter": 100},
+  "locked_holdout": {"read": false},
+  "spring": {"read": false},
+  "selection": {"metric_tolerance": 0.05}
+}

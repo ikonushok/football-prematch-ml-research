@@ -1,0 +1,19 @@
+{
+  "experiment_id": "E009",
+  "availability_delay_hours": 3,
+  "baseline_experiment": "E005",
+  "ensemble_component": "E006_feed1_lagged_profiles",
+  "seed": 42,
+  "weights_e006": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "min_train_matches_per_code": 500,
+  "max_codes": 20,
+  "folds": [
+    {"id": "F1", "start": "2025-03-01", "end": "2025-06-01"},
+    {"id": "F2", "start": "2025-06-01", "end": "2025-09-01"},
+    {"id": "F3", "start": "2025-09-01", "end": "2025-12-01"}
+  ],
+  "model": {"learning_rate": 0.08, "max_iter": 120, "max_leaf_nodes": 15, "min_samples_leaf": 100, "l2_regularization": 1.0},
+  "locked_holdout": {"read": false},
+  "spring": {"read": false},
+  "selection": {"metric_tolerance": 0.05}
+}

@@ -1,0 +1,15 @@
+{
+  "policy_id": "primary_fixed_3h_after_kickoff_with_24h_sensitivity",
+  "result_availability": {
+    "kind": "fixed_kickoff_lag",
+    "delay_hours": 3
+  },
+  "sensitivity_scenarios": [
+    {
+      "kind": "fixed_kickoff_lag",
+      "delay_hours": 24
+    }
+  ],
+  "status": "scenario_assumption_not_source_verified",
+  "rationale": "Three hours is a declared working approximation for match completion and result availability. Twenty-four hours is a required sensitivity scenario. Neither timestamp is source-verified."
+}

@@ -1,6 +1,6 @@
 # Проверка полноты и согласованности документации
 
-Дата проверки: 16 декабря 2026 года.
+Исторический аудит: 16 декабря 2026 года. Разделы ниже отражают исходный снимок; текущая сверка — в конце.
 
 ## Матрица требований
 
@@ -20,7 +20,7 @@
 | Организация кода и двух notebooks | `docs/code_organization.md` | выполнено |
 | Validation protocol | `docs/validation_protocol.md` | выполнено |
 | Leakage audit | `docs/leakage_audit.md` | выполнено методологически |
-| Реестр экспериментов | `experiments/experiment_log.csv` | заполнен planned/blocked rows, metrics пусты |
+| Реестр экспериментов | `experiments/experiment_log.csv` | E001–E009 зарегистрированы с inspected metrics; E010 blocked_source до source contract |
 | Roadmap | `docs/roadmap.md` | выполнено |
 | Итоговый отчёт | `docs/research_report.md` | выполнено |
 
@@ -34,7 +34,7 @@
 - Отсутствие employer archive согласованно отражено в audit, dictionary, roadmap и report.
 - Event features везде ограничены прошлыми завершёнными матчами.
 - Матчи одинакового kickoff везде обрабатываются batch-before-update.
-- External data везде optional и требует timestamp/downloader/fallback.
+- E010 является обязательной исследовательской веткой и требует timestamp/downloader/fallback; до выполнения остаётся `blocked_source`.
 - Во всех планах зафиксированы только два notebooks: baseline и final solution.
 - Переиспользуемый код отнесён к `src/`, а experiment runners — к `scripts/`.
 - Финальный notebook создаётся после выбора лучшего зарегистрированного эксперимента.
@@ -49,7 +49,7 @@
 - Поиск формулировок о якобы полученных собственных MAE/deviance не нашёл утверждений о проведённых запусках.
 - Ключевые опубликованные числа Yip, Hubáček, Yeung, Koopman–Lit и Pappalardo повторно найдены в локально извлечённом тексте PDF.
 
-## Оставшиеся проверки после получения архива
+## Проверки, планировавшиеся после получения архива
 
 - соответствие пользовательского текста оригинальному `README_RU.md`;
 - фактические names/dtypes/ranges;
@@ -59,3 +59,10 @@
 - final output schema and runtime.
 
 Документация считается полной для методологического этапа, но не заменяет реализацию и эмпирическую проверку на данных работодателя.
+
+## Сверка 17 декабря 2026
+
+По сохранённому EDA подтверждены файлы/хеши/схемы и диагностические проверки.
+E001–E009 выполнены, E009 выбран development-кандидатом, December holdout E009
+выполнен однократно. E007 и E008 отклонены; E010 обязательна, но заблокирована
+до подтверждения внешнего source contract. `final_solution.ipynb` ещё не создан.

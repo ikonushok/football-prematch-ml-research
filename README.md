@@ -3,7 +3,7 @@ Reproducible pre-match football forecasting with point-in-time feature engineeri
 
 ## Текущий статус
 
-Методологическое исследование завершено; реализация и обучение ожидают оригинальный архив работодателя. Собственные метрики пока не получены.
+Методологическое исследование и Data Audit завершены. Оригинальный baseline E000 воспроизведён в чистом процессе; декабрьские метрики и predictions изолированы до фиксации модели. Текущий этап — разработка point-in-time `FeatureState`; собственные development-эксперименты ещё не выполнялись.
 
 ## Навигация
 
@@ -23,7 +23,7 @@ Reproducible pre-match football forecasting with point-in-time feature engineeri
 - [Сравнительная матрица методов](docs/method_comparison.md)
 - [Протокол временной валидации](docs/validation_protocol.md)
 - [Leakage audit](docs/leakage_audit.md)
-- [Предварительный словарь данных](docs/data_dictionary.md)
+- [Словарь данных](docs/data_dictionary.md)
 - [Реестр источников](docs/source_inventory.md)
 - [Проверка согласованности документации](docs/documentation_consistency_check.md)
 
@@ -33,5 +33,6 @@ Reproducible pre-match football forecasting with point-in-time feature engineeri
 - [Исследовательские гипотезы](literature/research_hypotheses.md)
 - [План проверки экспериментов](experiments/hypotheses.md)
 - [Реестр экспериментов и метрик](experiments/experiment_log.csv)
+- [Краткая таблица метрик экспериментов](experiments/metrics_summary.md)
 
 Индивидуальные обзоры доступны в каталогах [статей](literature/reviews/papers/) и [репозиториев](literature/reviews/repositories/).

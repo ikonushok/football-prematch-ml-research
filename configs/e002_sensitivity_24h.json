@@ -1,0 +1,14 @@
+{
+  "experiment_id": "E002S24",
+  "primary_experiment": "E002",
+  "availability_delay_hours": 24,
+  "selected_shrinkage": 10.0,
+  "folds": [
+    {"id": "F1", "start": "2025-03-01", "end": "2025-06-01"},
+    {"id": "F2", "start": "2025-06-01", "end": "2025-09-01"},
+    {"id": "F3", "start": "2025-09-01", "end": "2025-12-01"}
+  ],
+  "locked_holdout": {"read": false},
+  "spring": {"read": false},
+  "purpose": "availability sensitivity only; no model or hyperparameter selection"
+}

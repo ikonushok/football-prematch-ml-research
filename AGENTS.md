@@ -63,7 +63,7 @@ documentation, preserve the originals and update the derived documentation.
   external data is actually used.
 - The final notebook must execute top-to-bottom without manual edits, write the
   prediction file in its last cell, use no mandatory network access, and fit
-  within 6 CPU hours, 16 CPU cores, and 64 GB RAM.
+  within 6 hours wall time, 16 CPU cores, and 64 GB RAM.
 - The final short report must say what was done, what worked, what did not, and
   why. Do not report unexecuted results as measured results.
 
@@ -86,9 +86,12 @@ documentation, preserve the originals and update the derived documentation.
 
 ## Current Project State and Stop Conditions
 
-- The original employer archive is currently absent. Until it is present, do
-  not invent physical schemas, implement schema-dependent production code,
-  train models, close leakage risks, or claim project metrics.
+- Employer files are present locally; saved EDA confirms the physical schema and
+  hashes (see docs/source_inventory.md). EDA is complete, E000 not yet executed.
+  Availability remains unverified: do not claim leakage safety or use ambiguous
+  sources until their temporal contract and tests are established.
+- Bookmaker odds are prohibited in any form. December holdout metrics must stay
+  isolated until model selection is locked.
 - Do not inspect, execute, or validate datasets inside
   `literature/reference_repositories/`; they are third-party references, not
   employer data.
