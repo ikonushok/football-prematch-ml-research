@@ -1,0 +1,17 @@
+{
+  "experiment_id": "E026B",
+  "status": "executed_screen_rejected",
+  "question": "Do additive, Tweedie, shared-side or corner-specific variants improve the E026 shortlist?",
+  "reference": "E013.elo_margin",
+  "variants": [
+    "gam",
+    "tweedie",
+    "shared_hist",
+    "corner_catboost"
+  ],
+  "folds_config": "configs/e005.json",
+  "method": "Rich E013 inputs. Additive Poisson GLM with linear terms and hinges at train quartiles for eight EWMA corner/goal features. Tweedie log-link GLM power 1.5. Shared side Poisson HistGBDT uses mirrored perspective and home indicator, one model per family. Corner CatBoost adds E023 adjusted residuals to rich inputs; goals from rich CatBoost E026.",
+  "criterion": "Score <=0.9975 vs E013, 2/3 folds below 1, upper 7-day paired 95% bound <1, no metric/fold ratio >1.05. 14/28-day sensitivity.",
+  "constraints": "F1-F3 only; no December or spring. Fixed budgets, seed 42, +3h synthetic availability HOLD. MLP remains deferred until strong tabular comparisons are complete.",
+  "result": "experiments/results/E026B/run_status.json"
+}

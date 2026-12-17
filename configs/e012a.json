@@ -1,0 +1,13 @@
+{
+  "experiment_id": "E012A",
+  "question": "Does recency add value beyond equally smoothed expanding team rates?",
+  "reference": "E012 control and nested-selected EWMA OOF",
+  "folds_config": "configs/e005.json",
+  "availability_delay_hours": 3,
+  "shrinkage": 10,
+  "model_config": "configs/e011_protocol.json",
+  "seed": 42,
+  "selection": "No tuning. Compare expanding-shrunk to control and to E012 selected on identical outer masks.",
+  "criterion": "Report paired macro score and 7/14/28-day fold-stratified 2000-draw bootstrap CI. Attribute incremental recency only if E012/expanding-shrunk upper 95% score bound is below 1.",
+  "constraints": "Development F1-F3 only; no December or spring evaluation. Same frozen GBDT and feature count as E012."
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "E017B",
+  "status": "executed_screen_rejected",
+  "question": "Do season rank proxies and recent opposition improve the E017 season block?",
+  "reference": "E013 margin Elo + EWMA90 and E017 season",
+  "blocks": [
+    "rank",
+    "opposition",
+    "strength",
+    "round_scenario"
+  ],
+  "folds_config": "configs/e005.json",
+  "model_config": "configs/e011_protocol.json",
+  "availability_hours": 3,
+  "features": "Season plus smoothed points-rate rank percentiles among observed league-season teams; recent opponents' pre-match season points rates, 90-day decay. Round is a separate scenario because its publication time is unverified.",
+  "criterion": "Score <=0.9975 vs E013, 2/3 folds below 1, upper 7-day 95% bound <1, no metric/fold ratio >1. Upper 95% bound <1 vs E017 season. Round scenario cannot be selected without source timing evidence.",
+  "diagnostics": "Report scores and counts by league, prior team history and training-fold league corner-label coverage. Subgroups exploratory.",
+  "constraints": "No December or spring evaluation. Synthetic +3h availability. Rank is a proxy, not official standings.",
+  "result": "experiments/results/E017B/run_status.json"
+}

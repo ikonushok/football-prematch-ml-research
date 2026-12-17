@@ -1,0 +1,25 @@
+{
+  "experiment_id": "E022",
+  "status": "executed_screen_rejected",
+  "question": "Does combining providers improve E013 and individual frequency/time models?",
+  "feeds": [
+    1,
+    2,
+    3
+  ],
+  "variants": [
+    "pair12",
+    "pair13",
+    "pair23",
+    "all",
+    "late"
+  ],
+  "folds_config": "configs/e005.json",
+  "model_config": "configs/e011_protocol.json",
+  "availability_hours": 3,
+  "features": "E013 plus per-provider top20 neutral frequency and E020 time features, with historical coverage indicators. Each provider remains separate.",
+  "late_fusion": "Equal average of single-provider predictions with at least one released historical match for either team; E013 if no provider qualifies.",
+  "criterion": "Score <=0.9975 vs E013 and best single, 2/3 folds below 1, upper 7-day paired 95% bound <1, no metric/fold ratio >1.05. Report 14/28-day sensitivity.",
+  "constraints": "No December or spring evaluation. Synthetic availability +3h remains HOLD. Common coverage uses past history only.",
+  "result": "experiments/results/E022/run_status.json"
+}

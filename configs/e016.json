@@ -1,0 +1,40 @@
+{
+  "experiment_id": "E016",
+  "status": "executed_screen_rejected",
+  "question": "Do lagged match statistics improve E013 beyond their availability patterns?",
+  "reference": "E013 margin Elo with EWMA90, fixed GBDT",
+  "fields": [
+    "xg",
+    "shots",
+    "sot",
+    "poss",
+    "bigc"
+  ],
+  "blocks": {
+    "coverage": [],
+    "xg": [
+      "xg"
+    ],
+    "shots": [
+      "shots",
+      "sot"
+    ],
+    "all": [
+      "xg",
+      "shots",
+      "sot",
+      "poss",
+      "bigc"
+    ]
+  },
+  "half_life_days": 90,
+  "team_shrinkage": 10,
+  "league_shrinkage": 50,
+  "availability_hours": 3,
+  "folds_config": "configs/e005.json",
+  "model_config": "configs/e011_protocol.json",
+  "method": "Availability-gated team for/against EWMA of observed prior match statistics. All variants include identical per-field history counts; values are added only for named blocks. League priors use available past only.",
+  "criterion": "Exploratory screen vs E013 and coverage: score <=0.9975, 2/3 folds below 1, upper 7-day paired 95% score bound <1, no metric/fold ratio >1.05. Report 14/28-day sensitivity. No tuning on December or spring.",
+  "constraints": "Raw field names retained without asserting provider semantics. Missing is not zero. Publication time unverified; +3h is a scenario.",
+  "result": "experiments/results/E016R1/run_status.json"
+}

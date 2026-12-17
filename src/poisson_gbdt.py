@@ -22,11 +22,13 @@ def fit_poisson_gbdt_models(
     targets: pd.DataFrame,
     *,
     feature_columns: list[str] | None = None,
+    sample_weights: dict[str, pd.Series] | None = None,
     learning_rate: float,
     max_iter: int,
     max_leaf_nodes: int,
     min_samples_leaf: int,
     l2_regularization: float,
+    random_state: int | None = None,
 ) -> tuple[dict[str, Pipeline], list[str]]:
     """Fit four independent train-fold-only imputer/Poisson GBDT pipelines."""
     parameters = (learning_rate, max_iter, max_leaf_nodes, min_samples_leaf, l2_regularization)
@@ -60,10 +62,18 @@ def fit_poisson_gbdt_models(
             ("model", HistGradientBoostingRegressor(
                 loss="poisson", learning_rate=learning_rate, max_iter=max_iter,
                 max_leaf_nodes=max_leaf_nodes, min_samples_leaf=min_samples_leaf,
-                l2_regularization=l2_regularization, early_stopping=False,
+                l2_regularization=l2_regularization, early_stopping=False, random_state=random_state,
             )),
         ])
-        pipeline.fit(matrix.loc[valid], values)
+        if sample_weights is None:
+            pipeline.fit(matrix.loc[valid], values)
+        else:
+            if target not in sample_weights or not sample_weights[target].index.is_unique:
+                raise ValueError(f"Missing or duplicate weights for {target}")
+            w = sample_weights[target].reindex(y.index[valid]).to_numpy(dtype=float)
+            if not np.isfinite(w).all() or (w < 0).any() or w.sum() <= 0:
+                raise ValueError(f"Invalid weights for {target}")
+            pipeline.fit(matrix.loc[valid], values, model__sample_weight=w)
         models[target] = pipeline
     return models, columns
 

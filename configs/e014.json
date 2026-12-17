@@ -1,0 +1,26 @@
+{
+  "experiment_id": "E014",
+  "status": "executed_rejected",
+  "question": "Can jointly estimated team attack and defence Poisson effects improve over rate-based GBDT?",
+  "folds_config": "configs/e005.json",
+  "availability_hours": 3,
+  "ridge": 20.0,
+  "max_iter": 400,
+  "variants": {
+    "expanding": null,
+    "decay_365": 365,
+    "decay_90": 90
+  },
+  "model": "Independent goals and corners models. Shared home/away attack and defence team effects, home advantage, league and league-season intercepts. Ridge on team and league effects. Frozen coefficients during evaluation.",
+  "references": [
+    "E003",
+    "E013.elo_margin"
+  ],
+  "selection": "Fixed exploratory variants; score 10 metrics vs E013, 7/14/28-day paired bootstrap. Screen at score <=0.9975, 2/3 folds below 1, upper 7-day CI <1, no metric/fold ratio >1.05. Compare E003 separately.",
+  "constraints": "Fit only available pre-cutoff results. No December or spring evaluation. Unknown teams and categories receive zero effect.",
+  "attempts": [
+    "E014",
+    "E014R1"
+  ],
+  "optimizer_recovery": "Hessian-diagonal coordinate scaling; objective and screening criteria unchanged"
+}

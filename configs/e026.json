@@ -1,0 +1,23 @@
+{
+  "experiment_id": "E026",
+  "status": "executed_screen_rejected",
+  "question": "Which learner families generalize on compact and rich pre-match features?",
+  "reference": "E013.elo_margin",
+  "folds_config": "configs/e005.json",
+  "availability_hours": 3,
+  "feature_sets": {
+    "compact": "Team expanding for/against means and counts, league priors and history counts from E013",
+    "rich": "Full E013 features including venue, EWMA90 and margin Elo"
+  },
+  "families": [
+    "hist",
+    "lightgbm",
+    "catboost",
+    "xgboost",
+    "poisson_glm"
+  ],
+  "budget": "Fixed configurations, 120 boosting rounds, depth 5 or 15 leaves; no outer-fold early stopping. GLM ridge 0.01.",
+  "criterion": "Score <=0.9975 vs E013, 2/3 folds below 1, upper 7-day paired 95% bound <1, no metric/fold ratio >1.05. Report 14/28-day sensitivity, calibration and cost.",
+  "constraints": "F1-F3 only; no December or spring. Synthetic +3h availability remains HOLD. No categorical target encoding.",
+  "result": "experiments/results/E026/run_status.json"
+}

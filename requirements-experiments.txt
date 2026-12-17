@@ -1,0 +1,4 @@
+-r requirements.txt
+lightgbm==4.6.0
+catboost==1.2.8
+xgboost==3.0.5

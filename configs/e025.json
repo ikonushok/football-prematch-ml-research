@@ -1,0 +1,18 @@
+{
+  "experiment_id": "E025",
+  "status": "executed_screen_rejected",
+  "question": "Do conditional dispersion and dependence improve corner means or joint likelihood?",
+  "reference": "E013.elo_margin",
+  "folds_config": "configs/e005.json",
+  "availability_hours": 3,
+  "variants": [
+    "glm_poisson",
+    "glm_nb",
+    "structural_poisson",
+    "structural_nb"
+  ],
+  "method": "Matched standardized E013 inputs for Poisson/NB2 GLM; matched structural attack/defence Poisson/NB2. Estimate static alpha from training Poisson residual likelihood, refit NB mean with same penalty. Compare fixed Poisson means under independent, geometric, bivariate Poisson, conditional beta-binomial and NB-total allocation distributions. Fit dependence and dispersion on training only. Covariate-dependent dispersion uses log mean as a predictor with ridge.",
+  "criterion": "Mean screening vs E013 score <=0.9975, 2/3 folds below 1, upper 7-day paired 95% bound <1, no metric/fold ratio >1.05. Joint likelihood diagnostic is separate. Report 14/28-day sensitivity.",
+  "constraints": "Development F1-F3 only; no December or spring. Synthetic availability +3h remains HOLD.",
+  "result": "experiments/results/E025/run_status.json"
+}

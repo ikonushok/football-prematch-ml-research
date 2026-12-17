@@ -3,7 +3,7 @@ Reproducible pre-match football forecasting with point-in-time feature engineeri
 
 ## Текущий статус
 
-Методологическое исследование и Data Audit завершены. Оригинальный baseline E000 воспроизведён в чистом процессе; декабрьские метрики и predictions изолированы до фиксации модели. Текущий этап — разработка point-in-time `FeatureState`; собственные development-эксперименты ещё не выполнялись.
+E028 завершён. Взвешенный ансамбль улучшил E013 до score 0,998414 и не достиг порога отбора. Следующий этап E010 — обязательное исследование внешних данных. Доступность результатов остаётся HOLD. [Выводы](docs/research_report.md) · [Сводка](experiments/metrics_summary.md).
 
 ## Навигация
 

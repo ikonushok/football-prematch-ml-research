@@ -1,0 +1,27 @@
+{
+  "experiment_id": "E013",
+  "status": "executed",
+  "question": "Do opponent-adjusted Elo ratings add predictive signal beyond fixed 90-day EWMA?",
+  "reference": "E005 GBDT plus 90-day team EWMA, shrinkage 10",
+  "variants": [
+    "control",
+    "elo_result",
+    "elo_margin",
+    "both"
+  ],
+  "elo": {
+    "initial": 1500,
+    "k": 20,
+    "home_advantage": 60,
+    "scale": 400,
+    "margin_cap": 2
+  },
+  "update": "K times result minus expected score, multiplied by min(sqrt(max(1, absolute goal difference)), margin_cap) for elo_margin. Expected score is stored at kickoff. Draw score 0.5. Update only after availability.",
+  "folds_config": "configs/e005.json",
+  "model_config": "configs/e011_protocol.json",
+  "availability_hours": 3,
+  "selection": "Fixed variants without hyperparameter tuning. Compare all to control on F1-F3; report exploratory 7/14/28-day paired bootstrap. No final selection on H2 or spring.",
+  "criterion": "Candidate screening score <=0.9975, at least 2/3 folds better, upper 7-day bootstrap 95% score bound <1, no metric/fold ratio >1.05. Treat comparisons as exploratory due to multiple variants and reused development.",
+  "limits": "Elo only. Pi/Berrar ratings and transfer diagnostics remain separate research options. No December or spring evaluation.",
+  "result": "experiments/results/E013/run_status.json"
+}

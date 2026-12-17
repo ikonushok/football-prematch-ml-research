@@ -1,0 +1,18 @@
+{
+  "experiment_id": "E023",
+  "status": "executed_screen_rejected",
+  "question": "Do corner-specific opponent-adjusted residuals and recency horizons improve E013?",
+  "reference": "E013.elo_margin",
+  "variants": [
+    "horizons",
+    "adjusted",
+    "combined"
+  ],
+  "folds_config": "configs/e005.json",
+  "model_config": "configs/e011_protocol.json",
+  "availability_hours": 3,
+  "features": "E013 plus corner EWMA 30/365 days or 90-day team attack/defence log residuals against pre-match opponent corner strength, or both. Residuals use log((observed+1)/(expected+1)); expected is own for times opponent against divided by league side prior. Shrink residual means toward zero with 10 pseudo-observations.",
+  "criterion": "Score <=0.9975 vs E013, at least 2/3 folds below 1, upper 7-day paired 95% bound <1, no metric/fold ratio >1.05. Report 14/28-day sensitivity and corner family metrics.",
+  "constraints": "Development F1-F3 only. No December or spring. Synthetic +3h availability remains HOLD.",
+  "result": "experiments/results/E023/run_status.json"
+}

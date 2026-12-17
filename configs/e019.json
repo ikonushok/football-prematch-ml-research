@@ -1,0 +1,35 @@
+{
+  "experiment_id": "E019",
+  "status": "executed_screen_rejected",
+  "question": "Which neutral event vocabularies add signal beyond E013?",
+  "reference": "E013 margin Elo + EWMA90; E006-style top20 profiles as comparator",
+  "feeds": [
+    1,
+    2,
+    3
+  ],
+  "variants": [
+    "top20",
+    "top50",
+    "support500",
+    "mi20",
+    "side20"
+  ],
+  "inventory_support": [
+    100,
+    500,
+    1000
+  ],
+  "inventory_top_k": [
+    20,
+    50,
+    100
+  ],
+  "folds_config": "configs/e005.json",
+  "model_config": "configs/e011_protocol.json",
+  "availability_hours": 3,
+  "mapping": "Neutral provider-specific IDs. MI ranks on first 70% of train by kickoff, up to 30000 deterministic matches, conditional on top 10 leagues and other. Side20 uses known home/away counts. No code semantics asserted.",
+  "criterion": "Score <=0.9975 vs E013, 2/3 folds below 1, upper 7-day paired 95% bound <1, no metric/fold ratio >1.05. 14/28-day sensitivity. All results exploratory.",
+  "constraints": "No December or spring evaluation. Event time is not publication time. Synthetic +3h availability remains HOLD. No external codebooks.",
+  "result": "experiments/results/E019/run_status.json"
+}

@@ -112,7 +112,9 @@ documentation, preserve the originals and update the derived documentation.
 - Put each durable fact in one maintained destination and link to it elsewhere.
   Keep dated audit history separate from current instructions.
 - Register every executed experiment in `experiments/experiment_log.csv` and
-  keep its reproducibility artifacts under `experiments/results/`. Empty metric
+  keep its reproducibility artifacts under `experiments/results/`. Run
+  `python scripts/update_metrics_summary.py` after every experiment registration,
+  including failed or rejected runs. Empty metric
   fields mean not run, never zero.
 - Do not hand-copy experimental metrics into documentation before the run is
   registered and its output inspected.

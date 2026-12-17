@@ -54,6 +54,7 @@ synchronization, and final notebook packaging.
 7. For experiments, use fixed temporal folds and the exact comparison set,
    assign a unique experiment ID, store config/seed/cutoff/runtime/artifact,
    and update `experiments/experiment_log.csv` only from inspected results.
+   Run `python scripts/update_metrics_summary.py` after each registration.
 8. Follow the planned ladder unless evidence justifies a deviation: E000
    baseline, E001-E002 priors/rolling, E003-E004 Poisson structure, E005
    Poisson GBDT, then event/NB/state/ensemble/external ablations.

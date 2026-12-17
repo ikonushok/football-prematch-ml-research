@@ -1,0 +1,19 @@
+{
+  "experiment_id": "E017",
+  "status": "executed_screen_rejected",
+  "question": "Does historical match context improve E013?",
+  "reference": "E013 margin Elo + EWMA90",
+  "blocks": [
+    "calendar",
+    "season",
+    "h2h",
+    "all"
+  ],
+  "folds_config": "configs/e005.json",
+  "model_config": "configs/e011_protocol.json",
+  "availability_hours": 3,
+  "features": "Calendar uses released scored matches only: capped rest since last kickoff, venue change, prior matches, releases in last 7/30 days. Season uses league-season team counts and standardized 3/1/0 points and goal rates with 5 pseudo-matches at fixed 1.3. H2H uses pair counts and oriented goal difference with 5 neutral pseudo-matches. No official standings or future schedules.",
+  "criterion": "Score <=0.9975 vs E013, at least 2/3 folds below 1, upper 7-day paired 95% bound <1, no metric/fold ratio >1.05. Report 14/28-day sensitivity. Exploratory F1-F3.",
+  "constraints": "No December or spring evaluation. Synthetic availability +3h; source publication time unverified. Missing results excluded from context history.",
+  "result": "experiments/results/E017/run_status.json"
+}

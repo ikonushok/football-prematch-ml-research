@@ -1,0 +1,17 @@
+{
+  "experiment_id": "E028",
+  "status": "executed_screen_rejected",
+  "reference": "E013.elo_margin",
+  "historical_reference": "E009 fixed blend from E011 development replay; event availability remains HOLD",
+  "folds_config": "configs/e005.json",
+  "components": [
+    "hist",
+    "adjusted",
+    "catboost",
+    "structural"
+  ],
+  "method": "Three preceding monthly OOF windows per outer fold. Components: E013, E023 adjusted, E026 rich CatBoost, E025 structural Poisson corners with E013 goals. Fit nonnegative sum-one target weights on inner OOF Poisson deviance with 0.01 penalty toward uniform. Compare uniform, target weights and leave-one-component-out. Fit multiplicative Poisson residual boosting on structural OOF predictions, and a fixed half blend with E013.",
+  "criterion": "Score <=0.9975 vs E013, 2/3 folds below 1, upper 7-day paired 95% bound <1, no metric/fold ratio >1.05. Compare best single and E009; report 14/28-day sensitivity.",
+  "constraints": "No December 2025 holdout or spring. Fixed model parameters and seed 42. Outer labels excluded from meta fit. Synthetic +3h availability remains HOLD.",
+  "result": "experiments/results/E028/run_status.json"
+}

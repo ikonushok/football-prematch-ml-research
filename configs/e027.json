@@ -1,0 +1,139 @@
+{
+  "experiment_id": "E027",
+  "status": "executed_screen_rejected",
+  "seed": 42,
+  "folds_config": "configs/e005.json",
+  "reference": "E013.elo_margin",
+  "features": "E013 rich",
+  "families": {
+    "hist": [
+      {
+        "learning_rate": 0.08,
+        "max_iter": 120,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      {
+        "learning_rate": 0.05,
+        "max_iter": 220,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 50,
+        "l2_regularization": 15.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_iter": 100,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_iter": 220,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 400,
+        "l2_regularization": 1.0
+      },
+      {
+        "learning_rate": 0.12,
+        "max_iter": 220,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 50,
+        "l2_regularization": 1.0
+      },
+      {
+        "learning_rate": 0.12,
+        "max_iter": 160,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      {
+        "learning_rate": 0.08,
+        "max_iter": 100,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 400,
+        "l2_regularization": 0.0
+      }
+    ],
+    "catboost": [
+      {
+        "learning_rate": 0.08,
+        "iterations": 120,
+        "depth": 5,
+        "l2_leaf_reg": 3.0,
+        "subsample": 1.0,
+        "rsm": 1.0
+      },
+      {
+        "learning_rate": 0.08,
+        "iterations": 160,
+        "depth": 6,
+        "l2_leaf_reg": 8.0,
+        "subsample": 0.75,
+        "rsm": 1.0
+      },
+      {
+        "learning_rate": 0.12,
+        "iterations": 220,
+        "depth": 4,
+        "l2_leaf_reg": 15.0,
+        "subsample": 0.75,
+        "rsm": 1.0
+      },
+      {
+        "learning_rate": 0.08,
+        "iterations": 220,
+        "depth": 6,
+        "l2_leaf_reg": 8.0,
+        "subsample": 1.0,
+        "rsm": 0.8
+      },
+      {
+        "learning_rate": 0.03,
+        "iterations": 100,
+        "depth": 6,
+        "l2_leaf_reg": 3.0,
+        "subsample": 0.9,
+        "rsm": 0.8
+      },
+      {
+        "learning_rate": 0.05,
+        "iterations": 100,
+        "depth": 5,
+        "l2_leaf_reg": 8.0,
+        "subsample": 0.9,
+        "rsm": 1.0
+      },
+      {
+        "learning_rate": 0.08,
+        "iterations": 100,
+        "depth": 5,
+        "l2_leaf_reg": 8.0,
+        "subsample": 0.75,
+        "rsm": 1.0
+      },
+      {
+        "learning_rate": 0.08,
+        "iterations": 220,
+        "depth": 6,
+        "l2_leaf_reg": 1.0,
+        "subsample": 1.0,
+        "rsm": 1.0
+      }
+    ]
+  },
+  "protocol": "Three preceding monthly inner windows. Screen 8 configurations per family on latest month, re-evaluate top 2 on earlier two months. Rank by mean of ten metric ratios to inner Hist default. Select per outer fold using only inner results. Refit each family winner on full outer training.",
+  "diagnostics": "Selected configuration learning curves on latest inner window with most recent 25/50/100 percent of training. CatBoost seed sensitivity on latest inner window at seeds 42/43/44.",
+  "criterion": "Score <=0.9975 vs E013, 2/3 folds below 1, upper 7-day paired 95% bound <1, no metric/fold ratio >1.05. Report 14/28-day sensitivity.",
+  "constraints": "No December 2025 holdout or spring. Fixed iterations, no outer early stopping. Synthetic +3h availability remains HOLD.",
+  "result": "experiments/results/E027/run_status.json"
+}

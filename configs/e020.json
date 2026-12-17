@@ -1,0 +1,34 @@
+{
+  "experiment_id": "E020",
+  "status": "executed_screen_rejected",
+  "question": "Do temporal and neutral spatial summaries add value beyond frequency profiles?",
+  "reference": "E013 plus E019 feed-specific top20 frequency profiles",
+  "folds_config": "configs/e005.json",
+  "model_config": "configs/e011_protocol.json",
+  "feeds": [
+    1,
+    2,
+    3
+  ],
+  "variants": {
+    "1": [
+      "time",
+      "zone",
+      "time_zone",
+      "interactions"
+    ],
+    "2": [
+      "time",
+      "interactions"
+    ],
+    "3": [
+      "time",
+      "interactions"
+    ]
+  },
+  "availability_hours": 3,
+  "features": "Literal MM:SS in 15-minute bins, 90+ final bin. Positive distinct event_time gaps <=300s for mean, CV and pace. Feed1 neutral zone proportions, entropy and changes between unambiguous distinct timestamps. Interactions use top 5 train codes and up to 20 train zones. No directional interpretation.",
+  "criterion": "Score <=0.9975 vs frequency and E013, 2/3 folds below 1, upper 7-day paired 95% bound <1, no metric/fold ratio >1.05. Report 14/28-day sensitivity.",
+  "constraints": "No December or spring evaluation. Event timestamps are not publication timestamps. Unknown minute/zone values are missing. Ties do not define order.",
+  "result": "experiments/results/E020/run_status.json"
+}

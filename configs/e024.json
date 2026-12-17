@@ -1,0 +1,19 @@
+{
+  "experiment_id": "E024",
+  "status": "executed_screen_rejected",
+  "question": "Does corner total intensity and conditional side allocation improve independent side means?",
+  "reference": "E013.elo_margin",
+  "variants": [
+    "independent_pairs",
+    "total_share_gbdt",
+    "total_share_logit",
+    "total_share_constant"
+  ],
+  "folds_config": "configs/e005.json",
+  "model_config": "configs/e011_protocol.json",
+  "availability_hours": 3,
+  "method": "Use E013 inputs. Fit corner total on complete pairs with Poisson GBDT. Fit allocation by binomial count-weighted log loss using duplicated binary labels weighted by home and away counts, or standardized logistic regression C=0.1, or constant training share. Zero totals enter total fit only. Compare independent corner GBDT on the same complete-pair training rows. Goals remain E013.",
+  "criterion": "Score <=0.9975 vs E013, 2/3 folds below 1, upper 7-day paired 95% bound <1, no metric/fold ratio >1.05. Compare matched independent control, total MAE, side losses and weighted share calibration. Report 14/28-day sensitivity.",
+  "constraints": "F1-F3 only; no December or spring. Synthetic +3h availability remains HOLD.",
+  "result": "experiments/results/E024/run_status.json"
+}

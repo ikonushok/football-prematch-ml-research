@@ -1,0 +1,24 @@
+{
+  "experiment_id": "E018",
+  "status": "executed_screen_rejected",
+  "question": "Which training population and history best transfer to core matches?",
+  "reference": "E013 margin Elo + EWMA90, open history and open training",
+  "folds_config": "configs/e005.json",
+  "model_config": "configs/e011_protocol.json",
+  "availability_hours": 3,
+  "variants": [
+    "open",
+    "core_open",
+    "core_core",
+    "weighted",
+    "pooled",
+    "core_25",
+    "core_50"
+  ],
+  "weights": "Target-specific smoothed core/open density ratio by league-season and training-label coverage, shrinkage 50, clip 0.25 to 4 before mean normalization.",
+  "pooling": "Prediction-level blend of core_open and open with target-specific league core count / (count + 500). Unseen leagues use open.",
+  "learning_curve": "Nested deterministic 25% and 50% core estimator samples, full open feature history; 100% is core_open.",
+  "criterion": "Score <=0.9975 vs open, 2/3 folds below 1, upper 7-day paired 95% bound <1, no metric/fold ratio >1.05. Learning curve variants diagnostic only. Report 14/28-day sensitivity.",
+  "constraints": "No December or spring evaluation. Core membership is used only for training selection, weights and diagnostics. All evaluations use identical core masks. Synthetic +3h availability remains unverified.",
+  "result": "experiments/results/E018/run_status.json"
+}

@@ -1,0 +1,31 @@
+{
+  "experiment_id": "E015",
+  "status": "executed_rejected",
+  "question": "Do opponent-adjusted score-driven attack/defence states add signal beyond EWMA and margin Elo?",
+  "folds_config": "configs/e005.json",
+  "model_config": "configs/e011_protocol.json",
+  "availability_hours": 3,
+  "variants": {
+    "step03_half180": {
+      "step": 0.03,
+      "half_life_days": 180
+    },
+    "step08_half180": {
+      "step": 0.08,
+      "half_life_days": 180
+    },
+    "step03_no_decay": {
+      "step": 0.03,
+      "half_life_days": null
+    }
+  },
+  "state": "Log attack and defence per team and count family. Mu = point-in-time league side prior times exp(attack - opponent defence). Update at availability with clipped (y-mu)/sqrt(mu), using mu stored at kickoff. Clip state to [-1.5,1.5].",
+  "reference": "E013 margin Elo GBDT with EWMA90; E014R1 decay365 structural as secondary reference.",
+  "selection": "Fixed exploratory variants. Compare GBDT augmented with state features to E013 on identical F1-F3 masks. Report direct dynamic Poisson vs E014R1 separately. Screen score <=0.9975, 2/3 folds below 1, upper 7-day bootstrap 95% bound <1, no metric/fold ratio >1.05. Bootstrap 2000 draws, 7/14/28 days.",
+  "constraints": "No December or spring evaluation. Fixed update parameters, frozen GBDT and preprocessing, only state updates after availability. No new dependencies.",
+  "attempts": [
+    "E015",
+    "E015R1"
+  ],
+  "result": "experiments/results/E015R1/run_status.json"
+}

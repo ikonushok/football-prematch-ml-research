@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "registered_after": "E011",
+  "next_experiment": "E012",
+  "status": "executed",
+  "question": "Do recency-weighted team for/against rates improve frozen Poisson GBDT beyond expanding histories?",
+  "reference": "E005 shallow_15 with fixed random_state=42",
+  "secondary_reference": "E002 k=10",
+  "folds_config": "configs/e005.json",
+  "inner_windows": "Three consecutive calendar months immediately preceding each outer cutoff; each fit uses only earlier available labels",
+  "availability": "synthetic kickoff + 3h; report 24h sensitivity before confirmation",
+  "candidates": [
+    "expanding_control",
+    "add_ewma_30d",
+    "add_ewma_90d",
+    "add_ewma_365d"
+  ],
+  "features": "Keep E005 features fixed. Add team for/against goals/corners exponentially weighted sums divided by weighted counts with 10 pseudo-observations at the as-of league target prior. Half-life is in elapsed days. Missing targets do not increment counts.",
+  "model": {
+    "learning_rate": 0.08,
+    "max_iter": 120,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 100,
+    "l2_regularization": 1.0,
+    "random_state": 42
+  },
+  "selection": "Choose one half-life or control using inner-fold mean of 10 loss ratios; ties within 1e-6 favor control then longer half-life. Reference for ratios is expanding_control.",
+  "confirmation": "Global score <= 0.9975, at least 2/3 outer folds below 1, 7-day fold-stratified 2000-draw paired bootstrap upper 95% score bound < 1, no metric/fold ratio > 1.05. Report 14/28-day sensitivity and family scores.",
+  "constraints": "No December tuning, no spring selection, H2 eligibility unconfirmed, no odds, no new external source. Fit preprocessing and estimators only on training; update deterministic state after availability.",
+  "result": "experiments/results/E012/run_status.json",
+  "sensitivity": "experiments/results/E012S24/run_status.json"
+}
