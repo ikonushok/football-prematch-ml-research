@@ -1,0 +1,1 @@
+{"id":"E029C","reference":"R11C.corrected","protocol":"Frozen R11C train and weights. Post-cutoff releases +24h or blocked through fold end. Mask whole feature groups at inference. E013 fallback. Paired F1-F3 stress diagnostics only, no selection."}

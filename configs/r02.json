@@ -1,0 +1,10 @@
+{
+ "id":"R02","primary":"BPSDC","references":["BPS","B"],
+ "blocks":{"B":"E013","P":"E016 coverage","S":"E016 all","D":"E015R1 step08_half180","C":"E017B strength"},
+ "variants":["B","BP","BPS","BD","BC","BDC","BPDC","BPSC","BPSD","BPSDC"],
+ "sensitivity":["BP24","BPS24","BPSDC24"],
+ "delay":"3h results, 3h statistics except 24h suffix (statistics only). BDC fallback without statistics.",
+ "blend":"Equal mean of BPS, BD and BC. Feed1 deferred to R03.",
+ "model":"configs/e011_protocol.json","folds":"configs/e005.json",
+ "rule":"Full vs both references: score <=0.9975, at least two winning folds, 7d upper CI <1, no metric ratio >1.05. Other comparisons exploratory. Development only."
+}

@@ -1,0 +1,5 @@
+{
+ "id":"R11","reference":"R10.glm_blend","variants":["weighted","uniform","residual","single","legacy"],
+ "legacy":{"E015R1":"step08_half180","E016R1":"all","E017B":"strength","E019":"feed1_support500"},
+ "protocol":"Core F1-F3 +3h. R09 rich hist, poisson_glm, catboost and R08 median. Frozen preceding quarter OOF, strict release. Fit target simplex weights by normalized MAE and Poisson deviance with .01 squared distance from uniform. Residual correction to uniform via E028. Single R10 GLM. Leave-one-out diagnostic only. Lowest paired score <1 wins; 7/14/28 day blocks."
+}

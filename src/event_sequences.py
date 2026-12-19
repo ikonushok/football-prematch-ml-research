@@ -10,7 +10,7 @@ from src.event_spatiotemporal import parse_codes, count_matrix
 from src.event_inventory import MAX_CODES
 
 B = MAX_CODES
-VERSION = "e021-v1"
+VERSION = "e021-v2"
 
 
 def summarize_sequences(d, rows, n):
@@ -18,7 +18,7 @@ def summarize_sequences(d, rows, n):
     side = pd.Categorical(d.side, categories=["home","away"]).codes.astype(int)
     period = pd.factorize(d.period)[0]
     seq = pd.to_numeric(d.seq, errors="coerce").to_numpy(dtype=float)
-    t = pd.to_datetime(d.event_time, utc=True).astype("int64").to_numpy() // 1_000_000
+    t = pd.to_datetime(d.event_time, utc=True).to_numpy(dtype="datetime64[ms]").astype("int64")
     # Trust sequence numbers only for matches with complete, unique, time-consistent values.
     order = np.lexsort((np.nan_to_num(seq, nan=-1), rows))
     rr, ss, tt = rows[order], seq[order], t[order]
@@ -67,7 +67,7 @@ def scan_sequences(path, matches, temp_dir, batch_size=1_000_000, buckets=64):
     ids = pd.Index(matches.match_id)
     if not ids.is_unique:
         raise ValueError("Duplicate matches")
-    avail = pd.to_datetime(matches.availability_time, utc=True).astype("int64").to_numpy() // 1_000_000
+    avail = pd.to_datetime(matches.availability_time, utc=True).to_numpy(dtype="datetime64[ms]").astype("int64")
     n = len(ids)
     mats = [sparse.csr_matrix((n, k), dtype=np.int64) for k in (B**2,B**3,B**2)]
     scalar = np.zeros((n,7))
@@ -82,7 +82,7 @@ def scan_sequences(path, matches, temp_dir, batch_size=1_000_000, buckets=64):
                     continue
                 table = pa.Table.from_batches([batch.take(keep)])
                 times = pd.to_datetime(table["event_time"].to_pandas(), utc=True)
-                gate = times.notna().to_numpy() & (times.astype("int64").to_numpy()//1_000_000 < avail[rows[keep]])
+                gate = times.notna().to_numpy() & (times.to_numpy(dtype="datetime64[ms]").astype("int64") < avail[rows[keep]])
                 table, rr = table.filter(pa.array(gate)), rows[keep][gate]
                 if not len(rr):
                     continue

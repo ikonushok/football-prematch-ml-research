@@ -1,0 +1,28 @@
+{
+  "id": "V416F1",
+  "hypothesis": "quantify removal of feed1 event feature block after full retraining of V417S1",
+  "baseline": "V417S1.eps1e5",
+  "folds": "F1-F3",
+  "seed": 42,
+  "availability_hours": 3,
+  "variants": [
+    "noFeed"
+  ],
+  "comparison": "same match IDs, means of ten paired losses across three folds",
+  "budget_seconds": 7200,
+  "stop": "time, match ID, feature or numeric mismatch",
+  "limits": "one-block ablation, real outage and other blocks remain separate; not automatically promoted until audit complete",
+  "hashes": {
+    "scripts/run_v416feed.py": "85982b23e6c1e6a1f3c3433376015e4e88631b1a779a945b91077eef45b2d657",
+    "scripts/run_v415r1.py": "72162dfe6135bdefd0e8984c01b421d7d86a90e8b7ac365f0ced7aa1a644d328",
+    "scripts/run_v401.py": "72162a7a7e98b228a8f436439bf036bef958345a2c3b04285ef4e9d6faba46ab",
+    "src/v3_blend.py": "5f32b460045a9cec00a6ab343838e4ed78f1e3715fbeb49999459a9b410cf2f2",
+    "src/v3_strength.py": "e2c36a38c3d5130537ddd677458d7c9972891e314fb86977c9c757c39d83f793",
+    "data/open_matches.parquet": "6a73b71c735d6938ab7fc8bbb28d19c60c0d1fb3042ca40836956bfc7707d6ee",
+    "data/core_matches.parquet": "b29d54ec78b8ebc6514892ec562ca21e0bc45aef663bbe14f885f36509fa970a",
+    "data/feed1_events.parquet": "ea26ecef7840e5ed26bb8a20b6fbdb4b7179f135bd6ba849bb28b8b2864c3e8d",
+    "configs/final.json": "07799a5cd8d8372ab4c6dc5f9e4a60d0893101953a494bffd6d49a632a57bb08",
+    "configs/e015.json": "8b82ab3b0515f89c572a6788f7025153a26920a6bd31dfb2e13b2feb7923866b",
+    "configs/e016.json": "4126dc5744d923e4f91c86649ccbe05980286b0e5684191a7a9a84aa65dd7d2b"
+  }
+}

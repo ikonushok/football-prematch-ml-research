@@ -1,0 +1,25 @@
+{
+  "id": "V513",
+  "hypothesis": "Shared latent tempo of match goals and corners improves forecasts compared with independently trained totals",
+  "baseline": "V508W.fixed01",
+  "variants": [
+    "shared_equal",
+    "shared_free",
+    "separate",
+    "blend10"
+  ],
+  "training": "paired goals/corners totals, separate missing masks, weighted binomial side allocation; no current match statistics",
+  "folds": "F1-F3",
+  "availability_hours": 3,
+  "seed": 42,
+  "criteria": "same ID and masks; any mean paired 30-score under one changes leader; bootstrap descriptive",
+  "budget_seconds": 7200,
+  "hashes": {
+    "scripts/run_v513.py": "3d17a1a716e4428d3cb871a241996c94cbdde47f8cebec20c5cd3978c72c3789",
+    "src/shared_tempo.py": "f5a6153a610fc30a5bfd7af928ce552ee6c87764bef386f4e6a3102d058dfbf5",
+    "src/total_share.py": "a03016d13cef0b57aed7aad46c0709ceaa7ce7c8a563cdac93e65f652affeb5c",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "configs/e011_protocol.json": "1c0da9a2332042c7483eeec2394d6df8fc957a3e2df57806fba69f46f94cf7ca",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  }
+}

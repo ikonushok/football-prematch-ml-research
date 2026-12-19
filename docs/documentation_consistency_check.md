@@ -17,7 +17,7 @@
 | Сравнительная матрица | `docs/method_comparison.md` | выполнено |
 | Гипотезы, источники, проверки | `literature/research_hypotheses.md`, `experiments/hypotheses.md` | выполнено |
 | Методология | `docs/methodology.md` | выполнено |
-| Организация кода и двух notebooks | `docs/code_organization.md` | выполнено |
+| Организация кода и трёх notebooks | `docs/code_organization.md` | выполнено |
 | Validation protocol | `docs/validation_protocol.md` | выполнено |
 | Leakage audit | `docs/leakage_audit.md` | выполнено методологически |
 | Реестр экспериментов | `experiments/experiment_log.csv` | E001–E009 зарегистрированы с inspected metrics; E010 blocked_source до source contract |
@@ -35,7 +35,7 @@
 - Event features везде ограничены прошлыми завершёнными матчами.
 - Матчи одинакового kickoff везде обрабатываются batch-before-update.
 - E010 является обязательной исследовательской веткой и требует timestamp/downloader/fallback; до выполнения остаётся `blocked_source`.
-- Во всех планах зафиксированы только два notebooks: baseline и final solution.
+- Во всех планах зафиксированы три ноутбука — baseline, аудит данных и финальное решение v2.
 - Переиспользуемый код отнесён к `src/`, а experiment runners — к `scripts/`.
 - Финальный notebook создаётся после выбора лучшего зарегистрированного эксперимента.
 
@@ -65,4 +65,4 @@
 По сохранённому EDA подтверждены файлы/хеши/схемы и диагностические проверки.
 E001–E009 выполнены, E009 выбран development-кандидатом, December holdout E009
 выполнен однократно. E007 и E008 отклонены; E010 обязательна, но заблокирована
-до подтверждения внешнего source contract. `final_solution.ipynb` ещё не создан.
+до подтверждения внешнего source contract. `final_solution_v2.ipynb` ещё не создан.

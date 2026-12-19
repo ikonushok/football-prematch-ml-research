@@ -1,0 +1,6 @@
+{
+ "id":"R03","version":1,"folds":"configs/e005.json",
+ "targets":{"goals":["home_goals_90","away_goals_90"],"corners":["home_corners_90","away_corners_90"],"shots":["shots_h","shots_a"],"sot":["sot_h","sot_a"]},
+ "rule":"Search single codes and greedy additive combinations up to four codes by paired squared error on covered labeled open history before last month. Check swapped sides. Freeze before validation. Require exact pair rate >=0.95 on train and last released month, >=100 pairs each and >=50 nonzero pairs each, plus >=0.90 exact among positive pairs. External core evaluation descriptive only. No claim of event identity.",
+ "delay":3,"min_pairs":100,"min_positive":50,"min_exact":0.95,"min_positive_exact":0.90,"max_terms":4
+}

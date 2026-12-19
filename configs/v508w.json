@@ -1,0 +1,31 @@
+{
+  "id": "V508W",
+  "hypothesis": "A small dynamically modeled component improves the current leader",
+  "baseline": "V509.blend10",
+  "variants": [
+    "global",
+    "per_target",
+    "fixed01"
+  ],
+  "grid": [
+    0,
+    0.01,
+    0.025,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "folds": "F1-F3",
+  "inner": "prior month, first 15 days fit weights, remaining days fit contribution; structural and GAS fitted before previous quarter",
+  "seed": 42,
+  "criteria": "same ID and masks, score below one becomes leader, bootstrap separately",
+  "budget_seconds": 7200,
+  "hashes": {
+    "scripts/run_v508w.py": "63c7519dcf977ae9f6756dd6a5fc2b7b03e9d7e9c7026c597a2b72a6b6ece4fb",
+    "src/gas_count.py": "89880d62b3ba69e05992aa5709349ba91dbbe5d79dab7c1f5e27705742e26cac",
+    "src/hierarchical_penalties.py": "d933fc8b05604b13180304ef289e84f2834b622b9ef2739c8f76997209ef9942",
+    "src/structural_poisson.py": "6b9e660be3ee529390b2907e7ab4dfb4a6bae77ea87063c27cfe14c5bcfd697f",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  }
+}

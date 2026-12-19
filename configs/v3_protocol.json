@@ -1,0 +1,17 @@
+{
+  "control_at_start": "R11C.corrected",
+  "control_rule": "freeze incumbent before scoring each candidate set, update on paired score < 1",
+  "folds": "configs/e005.json",
+  "seed": 42,
+  "delay_hours": 3,
+  "availability": "HOLD",
+  "inner": "previous fully forward quarter; release strictly before outer start",
+  "bootstrap_days": [7,14,28],
+  "draws": 2000,
+  "budget": "one pass over named variants only, 4 threads per process, no adaptive grid expansion",
+  "plan": "docs/roadmap_v3.md",
+  "feature_test": "V311–V331 shared R11C anchor with ridge log-rate correction on inner residuals; ridge 1, bounded +/- 0.25 log units. Compare to moving leader.",
+  "V332": ["poisson_glm","hist","catboost"],
+  "V333": "nested blend of fixed architecture families; uniform, target simplex, ten-loss joint, leave-one-out",
+  "V335": "compare clean rebuilds, collapse exact duplicates, keep E013 reserve"
+}

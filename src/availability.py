@@ -37,3 +37,12 @@ def attach_fixed_result_availability(
     result = matches.copy()
     result[availability_column] = kickoff + pd.Timedelta(hours=delay_hours)
     return result
+
+
+def released_labels(frame, history, decision):
+    """Keep only labels available strictly before a model-selection decision."""
+    cutoff = pd.Timestamp(decision)
+    if pd.isna(cutoff) or not frame.index.is_unique or not history.index.is_unique:
+        raise ValueError("Unique match IDs and a valid decision time required")
+    times = history.loc[frame.index, "availability_time"]
+    return frame.loc[times.notna() & (times < cutoff)].copy()

@@ -8,7 +8,7 @@ os.chdir(ROOT);sys.path.insert(0,str(ROOT))
 import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
-from src.availability import attach_fixed_result_availability
+from src.availability import attach_fixed_result_availability, released_labels
 from src.canonical_matches import build_canonical_matches
 from src.count_metrics import TARGETS,count_metrics
 from src.corner_strength import corner_residual_features
@@ -21,7 +21,7 @@ from src.research_diagnostics import paired_macro_bootstrap
 CFG=json.loads((ROOT/"configs/e028.json").read_text())
 MODEL=json.loads((ROOT/"configs/e011_protocol.json").read_text())["model"]
 FOLDS=json.loads((ROOT/CFG["folds_config"]).read_text())["folds"]
-OUT=ROOT/"experiments/results/E028"
+OUT=ROOT/"experiments/results/E028R01"
 NAMES=CFG["components"]
 
 def save(p,x):
@@ -38,15 +38,15 @@ def register(r):
     p=ROOT/"experiments/experiment_log.csv"
     with p.open(newline="") as f:
         rd=csv.DictReader(f);fields,rows=rd.fieldnames,list(rd)
-    if any(x["experiment_id"]=="E028" for x in rows): raise ValueError("Already registered")
+    if any(x["experiment_id"]=="E028R01" for x in rows): raise ValueError("Already registered")
     row=dict.fromkeys(fields,"")
-    row.update(experiment_id="E028",hypothesis_id="H22",status="completed" if any(r["screened"].values()) else "rejected",
+    row.update(experiment_id="E028R01",hypothesis_id="H22",status="completed" if any(r["screened"].values()) else "rejected",
         baseline_id="E013.elo_margin",data_version="EDA SHA256 verified E011; E021 base cache",
         train_cutoff="fold-local availability",validation_folds="F1-F3",
         feature_set="Residual and ensemble; best="+r["best"],model="residual_ensemble",
         hyperparameters="3 OOF months; simplex weights; seed=42; delay=3h",seed="42",
         fit_policy="chronological OOF meta fit",runtime_seconds=str(r["runtime_seconds"]),
-        artifact="experiments/results/E028/run_status.json",notes="Fixed-budget family comparison.")
+        artifact="experiments/results/E028R01/run_status.json",notes="Fixed-budget family comparison.")
     mapping={"mae_home_goals":"MAE_home_goals_90","mae_away_goals":"MAE_away_goals_90",
        "mae_home_corners":"MAE_home_corners_90","mae_away_corners":"MAE_away_corners_90",
        "poisson_dev_home_goals":"deviance_home_goals_90","poisson_dev_away_goals":"deviance_away_goals_90",
@@ -63,7 +63,7 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     if (OUT/"run_status.json").exists(): raise ValueError("Already complete")
     tick=time.perf_counter()
-    fingerprint={str(p):digest(ROOT/p) for p in (Path("configs/e028.json"),Path("configs/e005.json"),
+    fingerprint={str(p):digest(ROOT/p) for p in (Path("configs/e028.json"),Path("configs/e005.json"),Path("src/availability.py"),
         Path("configs/e011_protocol.json"),Path("src/residual_ensemble.py"),Path("scripts/run_e028.py"),
         Path("experiments/results/E021/cache/base.parquet"),Path("data/core_matches.parquet"),Path("data/open_matches.parquet"))}
     manifest=OUT/"fingerprint.json"
@@ -114,7 +114,7 @@ def main():
         if cp.exists() and done.exists():
             frame=pd.read_parquet(cp);info=json.loads(done.read_text())
             weights[fid]=info["weights"];correlations[fid]=info["correlations"]
-            print("E028 reuse outer",fid,flush=True)
+            print("E028R01 reuse outer",fid,flush=True)
         else:
             oof=[]
             for j,(a,b) in enumerate(inner_windows(start)):
@@ -124,11 +124,11 @@ def main():
                     _,truth=split(a,b)
                     if not f.loc[truth.index,list(TARGETS)].equals(truth): raise ValueError("OOF mismatch")
                 else:
-                    print("E028",fid,"inner",j,flush=True)
+                    print("E028R01",fid,"inner",j,flush=True)
                     f=inner(a,b)
                     tmp=path.with_suffix(".tmp");f.to_parquet(tmp);tmp.replace(path)
                 oof.append(f)
-            train=pd.concat(oof)
+            train=released_labels(pd.concat(oof),history,start)
             if not train.index.is_unique: raise ValueError("Duplicate OOF IDs")
             def component(frame,name):
                 return frame[[f"{name}__{t}" for t in TARGETS]].rename(columns={f"{name}__{t}":t for t in TARGETS})
@@ -145,7 +145,7 @@ def main():
             structural.loc[:,list(TARGETS[2:])]=cached("E025","structural_poisson").loc[:,list(TARGETS[2:])]
             test_p["structural"]=structural
             predictions,weights[fid]=ensemble_predictions(train_y,train_p,test_p,NAMES)
-            print("E028",fid,"residual fit",flush=True)
+            print("E028R01",fid,"residual fit",flush=True)
             imp=SimpleImputer(strategy="median")
             # Feature state is as-of each match. Fit imputation only on OOF training rows.
             bx=pd.DataFrame(imp.fit_transform(base.loc[train.index]),index=train.index)
@@ -176,10 +176,10 @@ def main():
     screened={n:bool(boot[n]["hist"][0]["score"]<=.9975 and sum(s<1 for s in boot[n]["hist"][0]["fold_scores"])>=2
                      and boot[n]["hist"][0]["ci95"][1]<1 and not guards[n]) for n in candidates}
     best=min(("uniform","weighted","residual","residual_blend"),key=lambda n:boot[n]["hist"][0]["score"])
-    result={"experiment_id":"E028","status":"completed","best":best,"screened":screened,"bootstrap":boot,
+    result={"experiment_id":"E028R01","status":"completed","best":best,"screened":screened,"bootstrap":boot,
             "guardrails":guards,"metrics":metrics,"weights":weights,"residual_correlations":correlations,
             "runtime_seconds":round(time.perf_counter()-tick,3),"spring_evaluated":False,"december_evaluated":False}
     save(OUT/"run_status.json",result);register(result)
-    print("E028 completed",best,screened,flush=True)
+    print("E028R01 completed",best,screened,flush=True)
 
 if __name__=="__main__": main()

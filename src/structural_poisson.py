@@ -9,11 +9,12 @@ from src.feature_state import TARGETS
 
 class StructuralPoisson:
     """One count family, fitted jointly on both sides of training matches."""
-    def __init__(self, *, ridge=20., max_iter=400):
+    def __init__(self, *, ridge=20., max_iter=400, block_ridges=None):
         if not np.isfinite(ridge) or ridge <= 0 or max_iter <= 0:
             raise ValueError("Positive ridge and max_iter required")
         self.ridge = ridge
         self.max_iter = max_iter
+        self.block_ridges = block_ridges
 
     @staticmethod
     def _keys(matches):
@@ -69,6 +70,13 @@ class StructuralPoisson:
         total = w.sum()
         penalty = np.full(X.shape[1], self.ridge)
         penalty[:2] = 0.  # Unpenalized intercept and home advantage.
+        if self.block_ridges is not None:
+            if len(self.block_ridges) != 4 or any(not np.isfinite(v) or v <= 0 for v in self.block_ridges):
+                raise ValueError('Four positive block penalties required')
+            offset = 2
+            for size, ridge in zip((len(self.teams_),len(self.teams_),len(self.leagues_),len(self.seasons_)), self.block_ridges):
+                penalty[offset:offset+size] = ridge
+                offset += size
         initial = np.zeros(X.shape[1])
         initial[0] = np.log(max(np.average(y, weights=w), 1e-6))
 

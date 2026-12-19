@@ -8,14 +8,14 @@ os.chdir(ROOT);sys.path.insert(0,str(ROOT))
 import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
-from src.availability import attach_fixed_result_availability
+from src.availability import attach_fixed_result_availability, released_labels
 from src.canonical_matches import build_canonical_matches
 from src.count_metrics import TARGETS,count_metrics
 from src.temporal_hpo import inner_windows,metric_ratio,fit_four
 from src.research_diagnostics import paired_macro_bootstrap
 CFG=json.loads((ROOT/"configs/e027.json").read_text())
 FOLDS=json.loads((ROOT/CFG["folds_config"]).read_text())["folds"]
-OUT=ROOT/"experiments/results/E027"
+OUT=ROOT/"experiments/results/E027R01"
 
 def save(p,x):
     tmp=p.with_suffix(p.suffix+".tmp")
@@ -31,15 +31,15 @@ def register(r):
     p=ROOT/"experiments/experiment_log.csv"
     with p.open(newline="") as f:
         rd=csv.DictReader(f);fields,rows=rd.fieldnames,list(rd)
-    if any(x["experiment_id"]=="E027" for x in rows): raise ValueError("Already registered")
+    if any(x["experiment_id"]=="E027R01" for x in rows): raise ValueError("Already registered")
     row=dict.fromkeys(fields,"")
-    row.update(experiment_id="E027",hypothesis_id="H21",status="completed" if any(r["screened"].values()) else "rejected",
+    row.update(experiment_id="E027R01",hypothesis_id="H21",status="completed" if any(r["screened"].values()) else "rejected",
         baseline_id="E013.elo_margin",data_version="EDA SHA256 verified E011; E021 base cache",
         train_cutoff="fold-local availability",validation_folds="F1-F3",
         feature_set="Temporal HPO; best="+r["best"],model="temporal_hpo",
         hyperparameters="8 configs/family; 3 inner months; seed=42; delay=3h",seed="42",
         fit_policy="fold-local frozen learners",runtime_seconds=str(r["runtime_seconds"]),
-        artifact="experiments/results/E027/run_status.json",notes="Fixed-budget family comparison.")
+        artifact="experiments/results/E027R01/run_status.json",notes="Fixed-budget family comparison.")
     mapping={"mae_home_goals":"MAE_home_goals_90","mae_away_goals":"MAE_away_goals_90",
        "mae_home_corners":"MAE_home_corners_90","mae_away_corners":"MAE_away_corners_90",
        "poisson_dev_home_goals":"deviance_home_goals_90","poisson_dev_away_goals":"deviance_away_goals_90",
@@ -56,7 +56,7 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     if (OUT/"run_status.json").exists(): raise ValueError("Already complete")
     tick=time.perf_counter()
-    fingerprint={str(p):digest(ROOT/p) for p in (Path("configs/e027.json"),Path("configs/e005.json"),
+    fingerprint={str(p):digest(ROOT/p) for p in (Path("configs/e027.json"),Path("configs/e005.json"),Path("src/availability.py"),
         Path("src/temporal_hpo.py"),Path("scripts/run_e027.py"),Path("experiments/results/E021/cache/base.parquet"),
         Path("data/core_matches.parquet"),Path("data/open_matches.parquet"))}
     manifest=OUT/"fingerprint.json"
@@ -70,9 +70,10 @@ def main():
     base=pd.read_parquet(ROOT/"experiments/results/E021/cache/base.parquet")
     if set(base.index)!=set(d.match_id): raise ValueError("Base IDs mismatch")
     history=d.set_index("match_id")
-    def window(start,end):
+    def window(start,end,decision=None):
         ids=history.index[(history.kickoff_utc<start)&(history.availability_time<start)]
         truth=core.loc[(core.kickoff_utc>=start)&(core.kickoff_utc<end)].set_index("match_id").loc[:,list(TARGETS)]
+        if decision is not None: truth=released_labels(truth,history,decision)
         assert not ids.intersection(truth.index).size
         imp=SimpleImputer(strategy="median")
         x=pd.DataFrame(imp.fit_transform(base.loc[ids]),index=ids)
@@ -86,7 +87,7 @@ def main():
         if cp.exists() and done.exists():
             frame=pd.read_parquet(cp);info=json.loads(done.read_text())
             selections[fid]=info["selection"];curves[fid]=info["curves"]
-            print("E027 reuse outer",fid,flush=True)
+            print("E027R01 reuse outer",fid,flush=True)
         else:
             log=OUT/f"{fid}_trials.jsonl";cache={}
             if log.exists():
@@ -102,13 +103,13 @@ def main():
                 if reference is not None: rec["score"]=metric_ratio(m,reference)
                 with log.open("a") as f: f.write(json.dumps(rec,allow_nan=False)+"\n")
                 cache[key]=rec
-                print("E027",fid,key,round(rec.get("score",1.),6),flush=True)
+                print("E027R01",fid,key,round(rec.get("score",1.),6),flush=True)
                 return m
 
             windows=inner_windows(start)
             inner={};last_data=None
             # Screen all configurations on the latest month.
-            a,b=windows[-1];x,y,v,truth=window(a,b)
+            a,b=windows[-1];x,y,v,truth=window(a,b,start)
             baseline=trial("inner2_hist_0","hist",CFG["families"]["hist"][0],x,y,v,truth)
             for family,configs in CFG["families"].items():
                 inner[family]={}
@@ -118,7 +119,7 @@ def main():
             shortlist={family:sorted(scores,key=lambda i:(scores[i][0],i))[:2] for family,scores in inner.items()}
             for j,(a,b) in enumerate(windows[:-1]):
                 del x,y,v,truth
-                x,y,v,truth=window(a,b)
+                x,y,v,truth=window(a,b,start)
                 baseline=trial(f"inner{j}_hist_0","hist",CFG["families"]["hist"][0],x,y,v,truth)
                 for family,indices in shortlist.items():
                     for i in indices:
@@ -132,7 +133,7 @@ def main():
                        "windows":[[str(a),str(b)] for a,b in windows]}
             del x,y,v,truth
             # Learning curves and stochastic sensitivity use the latest inner month only.
-            a,b=windows[-1];x,y,v,truth=window(a,b)
+            a,b=windows[-1];x,y,v,truth=window(a,b,start)
             params=CFG["families"][selected][winners[selected]]
             order=history.loc[x.index].sort_values(["kickoff_utc"],kind="stable").index
             curve={}
@@ -156,7 +157,7 @@ def main():
             frame=truth.join(history.loc[truth.index,["kickoff_utc","league_id"]])
             preds={"control":control}
             for family,i in winners.items():
-                print("E027",fid,"outer",family,i,flush=True)
+                print("E027R01",fid,"outer",family,i,flush=True)
                 preds[family]=fit_four(family,CFG["families"][family][i],x,y,v)
             preds["selected"]=preds[selected]
             for name,p in preds.items():
@@ -173,10 +174,10 @@ def main():
     boot={n:[paired_macro_bootstrap(frames,base="control",candidate=n,block_days=b) for b in (7,14,28)] for n in names}
     guards={n:[(fid,k) for fid,m in metrics.items() for k,v in m[n].items() if v["value"]/m["control"][k]["value"]>1.05] for n in names}
     screened={n:bool(b[0]["score"]<=.9975 and sum(s<1 for s in b[0]["fold_scores"])>=2 and b[0]["ci95"][1]<1 and not guards[n]) for n,b in boot.items()}
-    result={"experiment_id":"E027","status":"completed","best":"selected","screened":screened,"bootstrap":boot,
+    result={"experiment_id":"E027R01","status":"completed","best":"selected","screened":screened,"bootstrap":boot,
             "guardrails":guards,"metrics":metrics,"selections":selections,"diagnostics":"Per-fold complete JSON and trial JSONL",
             "runtime_seconds":round(time.perf_counter()-tick,3),"spring_evaluated":False,"december_evaluated":False}
     save(OUT/"run_status.json",result);register(result)
-    print("E027 completed",screened,flush=True)
+    print("E027R01 completed",screened,flush=True)
 
 if __name__=="__main__": main()

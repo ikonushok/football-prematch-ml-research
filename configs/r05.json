@@ -1,0 +1,5 @@
+{
+ "id":"R05","reference":"R04.full_plus_all","primary":"style",
+ "protocol":"F1-F3 frozen E013 estimator seed 42, +3h. Compare coverage, cumulative coverage + E019 top20 and full style to R04. Lowest paired macro score below one wins. Outage is diagnostic only.",
+ "style":"Top20 own/opponent, counts per literal 15-minute bin, venue-specific share of sided events, tempo vs league. No inferred possession or attacks."
+}

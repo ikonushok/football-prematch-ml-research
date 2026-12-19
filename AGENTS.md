@@ -52,9 +52,9 @@ documentation, preserve the originals and update the derived documentation.
 - Produce `predictions_spring.parquet` with exactly those four prediction
   columns plus `match_id`, one row per core match, with finite nonnegative
   numeric predictions and the original `match_id` dtype.
-- Keep exactly two notebooks: immutable employer baseline
+- Keep three notebooks: data audit `notebooks/data_audit_v2.ipynb`, immutable employer baseline
   `notebooks/take_home.ipynb` and final orchestration notebook
-  `notebooks/final_solution.ipynb`.
+  `notebooks/final_solution_v2.ipynb`.
 - Keep reusable logic in `src/`, reproducible experiment runners in the
   canonical `scripts/` directory, checks in `tests/`, configurations in
   `configs/`, registered evidence in `experiments/`, and final artifacts in
@@ -87,7 +87,7 @@ documentation, preserve the originals and update the derived documentation.
 ## Current Project State and Stop Conditions
 
 - Employer files are present locally; saved EDA confirms the physical schema and
-  hashes (see docs/source_inventory.md). EDA is complete, E000 not yet executed.
+  hashes (see docs/source_inventory.md). EDA and E000 have been completed.
   Availability remains unverified: do not claim leakage safety or use ambiguous
   sources until their temporal contract and tests are established.
 - Bookmaker odds are prohibited in any form. December holdout metrics must stay
@@ -99,7 +99,7 @@ documentation, preserve the originals and update the derived documentation.
   authorizes a separate derived copy. Record baseline fixes as new experiment
   work rather than silently editing the original.
 - Do not add research notebooks. The final solution notebook is created only
-  after a best registered experiment has been selected.
+  after the roadmap checks through E031 have been completed and the model has been selected.
 - Use `scripts/` as the canonical directory for reproducible experiment
   runners. Do not create an alternative runner directory.
 - Do not add dependencies, external APIs, or mandatory network calls without a
@@ -116,6 +116,12 @@ documentation, preserve the originals and update the derived documentation.
   `python scripts/update_metrics_summary.py` after every experiment registration,
   including failed or rejected runs. Empty metric
   fields mean not run, never zero.
+- Keep the unified table sorted by descending gain versus the current leader, missing scores last.
+  Preserve paired gain versus the incumbent at launch. Register baseline_id as
+  experiment.variant, winner and bootstrap[winner][0].score for automatic refresh.
+  Before each predictive experiment freeze the current best comparable development
+  model as control per docs/roadmap_v2.md. Update the leader in the summary on
+  any paired score below 1. Report uncertainty separately from leader selection.
 - Do not hand-copy experimental metrics into documentation before the run is
   registered and its output inspected.
 - Before completion, check imports/callers, command entrypoints, paths,

@@ -27,7 +27,7 @@ synchronization, and final notebook packaging.
 | Four side-specific count expectations | implement and validate separately |
 | `predictions_spring.parquet` | exact IDs, columns, dtype preservation, finite nonnegative values |
 | Employer baseline notebook | preserve original; reproduce and register as E000 |
-| Final solution notebook | create only after model selection; thin orchestration; last cell writes output |
+| Final solution notebook | create only after the roadmap checks through E031; thin orchestration; last cell writes output |
 | `requirements.txt` | minimal and sufficient for a clean CPU run |
 | External-data downloader | only if external data is used; timestamped, reproducible, graceful fallback |
 | Short report | done/worked/failed/why, backed by registered evidence |
@@ -82,7 +82,7 @@ synchronization, and final notebook packaging.
 - Stop a research branch when its prerequisites, stable gain, runtime, or
   reproducibility contract are not met; record the status instead of forcing
   it into the final solution.
-- Stop before adding a dependency, new agent, third notebook, or mandatory
+- Stop before adding a dependency, new agent, fourth notebook, or mandatory
   external service without explicit justification.
 - Stop before claiming metrics, runtime, or readiness from documentation or
   uninspected artifacts.

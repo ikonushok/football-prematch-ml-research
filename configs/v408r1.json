@@ -1,0 +1,37 @@
+{
+  "experiment_id": "V408R1",
+  "hypothesis": "Lagged activity states improve components trained on historical data",
+  "control": "V407.full",
+  "parent": "R11C.corrected",
+  "variants": [
+    "activity",
+    "activity_hist",
+    "activity_glm",
+    "activity_both"
+  ],
+  "folds": [
+    "F1",
+    "F2",
+    "F3"
+  ],
+  "inner_start": "2024-12-01",
+  "frequency": "3MS",
+  "delay_hours": 3,
+  "seed": 42,
+  "fit_policy": "frozen model, released feature state only",
+  "score": "mean of 30 fold-metric ratios, lower is better",
+  "status": "partial; not eligible for promotion until full protocol validated",
+  "time_budget_seconds": 7200,
+  "stop": "ID or timing mismatch, empty features, invalid predictions or failed training",
+  "inputs_sha256": {
+    "scripts/run_v408_v414.py": "dae38999a9ff688e1eea922c7fb7c6bbd9d84f978a6a9cbdd4ae53ff51b3bb82",
+    "scripts/v3_registry.py": "573fa67bcc291fad2ae2b15f04d84160df1f6b530032fe353201cd121e6d9fe3",
+    "configs/final.json": "07799a5cd8d8372ab4c6dc5f9e4a60d0893101953a494bffd6d49a632a57bb08",
+    "configs/e015.json": "8b82ab3b0515f89c572a6788f7025153a26920a6bd31dfb2e13b2feb7923866b",
+    "configs/e016.json": "4126dc5744d923e4f91c86649ccbe05980286b0e5684191a7a9a84aa65dd7d2b",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607",
+    "experiments/results/V302/feed1.npz": "24e34ba1d16b953f95b69d352e16b0021b17c7adbd4186c5d5375c4e34f42a80",
+    "experiments/results/V311/history/states.parquet": "6eaf2b664f835b77113d9ba6e9f6c0517c29a40b89f2ca5eedbbc8d9c529b10d",
+    "experiments/results/V311/history/summary.parquet": "b6c02d6b9249ac82301491dfd94e75d96045413d0f55d32b49bbc206c60ea53d"
+  }
+}

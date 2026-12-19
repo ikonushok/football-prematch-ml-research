@@ -1,0 +1,20 @@
+{
+  "id": "V417S2",
+  "variants": {
+    "default": null,
+    "eps1e6": 1e-06,
+    "eps1e5": 1e-05
+  },
+  "noise": [
+    1e-10,
+    1e-08,
+    1e-07
+  ],
+  "repeats": 3,
+  "seed": 42,
+  "folds": "F1-F3",
+  "control": "V407.full",
+  "budget_seconds": 600,
+  "scope": "same perturbations per candidate; post-selection diagnosis; no model promotion",
+  "runner_sha256": "f602a4e00003eb49df88b003982e977b1717c51ce000f2d5a7d37f5d65568ce9"
+}

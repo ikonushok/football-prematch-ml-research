@@ -1,0 +1,23 @@
+{
+  "id": "V511",
+  "hypothesis": "Compound Poisson geometric corner counts improve expected corners over matched Poisson regression or current leader",
+  "baseline": "V508W.fixed01",
+  "matched_control": "same features and optimizer with Poisson limit",
+  "variants": [
+    "poisson",
+    "compound",
+    "blend10"
+  ],
+  "features": "strictly released past match goals and corners, league priors and team history",
+  "folds": "F1-F3",
+  "availability_hours": 3,
+  "seed": 42,
+  "criteria": "same ID and masks, score below one changes leader, bootstrap descriptive",
+  "budget_seconds": 7200,
+  "hashes": {
+    "scripts/run_v511.py": "7a70b4ddd54a46204930a5935737b505d558a714500197ab4eb98ae4209c5e7c",
+    "src/compound_poisson.py": "5dafa699c6df024485a18c91e8bf155cec7345a79e6272603ad8ae1dfe91210a",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  }
+}

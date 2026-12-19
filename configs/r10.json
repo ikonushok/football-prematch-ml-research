@@ -1,0 +1,7 @@
+{
+ "id":"R10","reference":"R08.blend","cpu_hours":4,"seeds":[42,137,2026],
+ "hist":[[15,100,1.0],[9,150,5.0]],"learning_rate":0.08,"iterations":[60,90,120,160],
+ "glm":[0.01,0.005,0.002,0.001,0.02,0.05,0.1,0.2],
+ "variants":["hist_blend","glm_blend","hist","glm"],
+ "protocol":"8 per family. Freeze at start of preceding quarter. Rank by average of three monthly ten-loss ratios vs Hist 15/100/1 at 120. Released core only. First grid entry wins ties. No outer early stopping. Fixed screening budget only, no expansion. Stop at grid end or CPU cap without registering partial results. Refit selected models at outer cutoff. Mean prediction over seeds. GLM deterministic. Reuse R08 median and preselected weights for matched blends. Lowest paired score below one wins."
+}

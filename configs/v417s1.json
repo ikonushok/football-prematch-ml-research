@@ -1,0 +1,18 @@
+{
+  "id": "V417S1",
+  "hypothesis": "SLSQP finite difference steps reduce numerical sensitivity while preserving development quality",
+  "variants": {
+    "eps1e6": 1e-06,
+    "eps1e5": 1e-05
+  },
+  "control": "V407.full",
+  "folds": "F1-F3",
+  "seed": 42,
+  "status": "partial exploratory candidate",
+  "budget_seconds": 600,
+  "stop": "nonfinite results, mismatched IDs, optimizer failure",
+  "hashes": {
+    "scripts/run_v417_stable.py": "ce40774f3a51cca8c4abeb0d9bfefedc9b4888f9d596326dffd584a6cc7862ad",
+    "src/v3_blend.py": "5f32b460045a9cec00a6ab343838e4ed78f1e3715fbeb49999459a9b410cf2f2"
+  }
+}

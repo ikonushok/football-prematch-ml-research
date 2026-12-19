@@ -1,0 +1,10 @@
+{
+  "id": "V417OUT1",
+  "model": "V321.joint",
+  "fold": "F3",
+  "mode": "real feed1 file absent in temporary input folder",
+  "seed": 42,
+  "budget_seconds": 7200,
+  "limitations": "simplified V321 only, not V417S1 and not full F1-F3",
+  "runner_sha256": "6d2fb76d17abe47bd7ad1d48f261325d703ba762605d02ecbc81c07b8658444c"
+}

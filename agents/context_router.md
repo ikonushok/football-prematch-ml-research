@@ -37,7 +37,7 @@ default. Role files route work; they do not authorize subagent creation.
 - `literature/reference_repositories/**/data/**` and all third-party datasets;
 - all individual literature reviews when one consolidated source is enough;
 - `data/spring/` during model selection;
-- `notebooks/final_solution.ipynb` before a best experiment is selected;
+- `notebooks/final_solution_v2.ipynb` before a best experiment is selected;
 - `.git/`, unless the user explicitly requests Git work.
 
 ## Output

@@ -1,0 +1,21 @@
+{
+  "id": "V516M1",
+  "question": "Does additive Poisson complement current ensemble?",
+  "baseline": "V508W.fixed01",
+  "weights": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "folds": "F1-F3",
+  "seed": 42,
+  "criteria": "same ID and masks, mean paired score below 1 promotes winner, intervals descriptive",
+  "selection_bias": "GAM chosen after seeing V516 development results",
+  "budget_seconds": 600,
+  "hashes": {
+    "scripts/run_v516m1.py": "e58d82201aa2f6e837c330989a5ae73e3f573bb8e5be299df9b4598ed811b850",
+    "experiments/results/V516/F1.parquet": "1e9a12cea8dd1e5755fd47f6d03488cc4a96ba31a93bfa3fc1dcc7feed81d655",
+    "experiments/results/V516/F2.parquet": "b58e869cc9c146c76fcc10d2c292946a5e54bb5c73d48adcaebf551cc07b3b57",
+    "experiments/results/V516/F3.parquet": "8cf54ac483beb40f7ceea615ccbd6b1cbf66367146d5493a76287d2b4e33faa9"
+  }
+}

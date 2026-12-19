@@ -1,0 +1,5 @@
+{
+ "id":"R07","reference":"R06.adjusted","primary":"split","variants":["common","split"],
+ "protocol":"Frozen F1-F3 E013 estimator seed 42, +3h. Copy goals from R06. Compare E024 Poisson total and weighted binomial GBDT share on shared R05 inputs vs separate inputs. Lowest paired ten-loss score below 1 wins. Bootstrap 7/14/28 days.",
+ "split":"Total adds neutral Feed1 tempo and combined shot/corner volume. Share adds home-away contrasts and sided event shares. No predicted goals as inputs."
+}

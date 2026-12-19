@@ -1,0 +1,25 @@
+{
+  "id": "V509",
+  "hypothesis": "training-estimated hierarchical shrinkage improves fixed team and league penalties and complements leader",
+  "baseline": "V417S1.eps1e5",
+  "variants": [
+    "fixed20",
+    "empirical_bayes",
+    "blend10"
+  ],
+  "families": [
+    "goals",
+    "corners"
+  ],
+  "folds": "F1-F3",
+  "availability_hours": 3,
+  "criterion": "any mean 30 paired error score below 1 promotes winner, bootstrap uncertainty separate",
+  "method": "moment-estimated log-rate variance minus sampling variance, inverse variance block ridge estimated within training only",
+  "budget_seconds": 7200,
+  "hashes": {
+    "scripts/run_v509.py": "9d0e00ee7fd24c0ea8aee78deed5eda0e5c6dcb3aae3667f3f711b4c3c01e54f",
+    "src/hierarchical_penalties.py": "d933fc8b05604b13180304ef289e84f2834b622b9ef2739c8f76997209ef9942",
+    "src/structural_poisson.py": "6b9e660be3ee529390b2907e7ab4dfb4a6bae77ea87063c27cfe14c5bcfd697f",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  }
+}

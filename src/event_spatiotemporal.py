@@ -6,7 +6,7 @@ import pyarrow.parquet as pq
 from scipy import sparse
 from src.event_inventory import MAX_CODES
 
-VERSION = "e020-v1"
+VERSION = "e020-v2"
 PHASES = 7
 ZONES = 64
 SCALARS = ("events", "minute_valid", "gap_n", "gap_sum", "gap_sq_sum",
@@ -62,7 +62,7 @@ def summarize_batch(d, rows, n, spatial):
     scalar = np.zeros((n, len(SCALARS)), dtype=float)
     for col, mask in ((0, np.ones(len(d), dtype=bool)), (1, minute >= 0), (5, zone >= 0)):
         scalar[:, col] = np.bincount(rows[mask], minlength=n)
-    time = pd.to_datetime(d.event_time, utc=True).astype("int64").to_numpy() // 1_000_000
+    time = pd.to_datetime(d.event_time, utc=True).to_numpy(dtype="datetime64[ms]").astype("int64")
     order = np.lexsort((time, rows))
     rr, tt, zz = rows[order], time[order], zone[order]
     if len(rr) > 1:
@@ -89,7 +89,7 @@ def scan_spatiotemporal(path, matches, *, spatial=False, batch_size=1_000_000):
     ids = pd.Index(matches.match_id)
     if not ids.is_unique:
         raise ValueError("Duplicate matches")
-    avail = pd.to_datetime(matches.availability_time, utc=True).astype("int64").to_numpy() // 1_000_000
+    avail = pd.to_datetime(matches.availability_time, utc=True).to_numpy(dtype="datetime64[ms]").astype("int64")
     n = len(ids)
     shapes = [(n, MAX_CODES*PHASES), (n, MAX_CODES*ZONES), (n, ZONES), (n, PHASES)]
     matrices = [sparse.csr_matrix(s, dtype=np.int64) for s in shapes]
@@ -106,7 +106,7 @@ def scan_spatiotemporal(path, matches, *, spatial=False, batch_size=1_000_000):
             continue
         d = batch.take(keep).to_pandas()
         rows = row[keep]
-        time = pd.to_datetime(d.event_time, utc=True).astype("int64").to_numpy() // 1_000_000
+        time = pd.to_datetime(d.event_time, utc=True).to_numpy(dtype="datetime64[ms]").astype("int64")
         gate = d.event_time.notna().to_numpy() & (time < avail[rows])
         d, rows = d.loc[gate].copy(), rows[gate]
         audit["retained"] += len(rows)
@@ -213,7 +213,7 @@ def scan_partitioned(path, matches, *, spatial=False, batch_size=1_000_000, buck
     ids = pd.Index(matches.match_id)
     if not ids.is_unique or buckets < 1:
         raise ValueError("Invalid partition inputs")
-    avail = pd.to_datetime(matches.availability_time, utc=True).astype("int64").to_numpy() // 1_000_000
+    avail = pd.to_datetime(matches.availability_time, utc=True).to_numpy(dtype="datetime64[ms]").astype("int64")
     n = len(ids)
     shapes = [(n, MAX_CODES*PHASES), (n, MAX_CODES*ZONES), (n, ZONES), (n, PHASES)]
     matrices = [sparse.csr_matrix(s, dtype=np.int64) for s in shapes]
@@ -231,7 +231,7 @@ def scan_partitioned(path, matches, *, spatial=False, batch_size=1_000_000, buck
                     continue
                 table = pa.Table.from_batches([batch.take(keep)])
                 times = pd.to_datetime(table["event_time"].to_pandas(), utc=True)
-                ms = times.astype("int64").to_numpy() // 1_000_000
+                ms = times.to_numpy(dtype="datetime64[ms]").astype("int64")
                 gate = times.notna().to_numpy() & (ms < avail[rows[keep]])
                 table, rr = table.filter(pa.array(gate)), rows[keep][gate]
                 if not len(rr):

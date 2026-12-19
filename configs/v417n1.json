@@ -1,0 +1,14 @@
+{
+  "id": "V417N1",
+  "question": "Sensitivity of weights to bounded uniform perturbations in saved inner predictions",
+  "amplitudes": [
+    1e-10,
+    1e-08,
+    1e-07
+  ],
+  "repeats": 3,
+  "folds": "F1-F3",
+  "seed": 42,
+  "limit": "diagnostic designed after observed discrepancy, not independent validation",
+  "sha256": "32015a2bed72dd55049b1b0a519384ff39abcc91217c88a6d9d91eb28fa9c742"
+}

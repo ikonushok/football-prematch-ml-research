@@ -1,0 +1,25 @@
+{
+  "id": "V415R1",
+  "hypothesis": "Full historical state and model rebuilt with 24h release delay quantifies sensitivity of V417S1",
+  "baseline": "V417S1.eps1e5",
+  "folds": "F1-F3",
+  "seed": 42,
+  "availability_hours": 24,
+  "comparison": "same IDs to registered 3h prediction, not an independent assessment",
+  "metrics": "ten errors with 7/14/28-day paired bootstrap",
+  "budget_seconds": 7200,
+  "stop": "ID, time or feature inconsistency; nonfinite predictions",
+  "status": "partial until segment audits and data source availability confirmed",
+  "hashes": {
+    "scripts/run_v415r1.py": "98f849c98910df45823de2faa1fbbd317f13199e00d97ff121f39ba666aa5c12",
+    "scripts/run_v401.py": "0b4fbba987f01797d6d6c0738f72388180ad1e9ab49691667a7f76c9a9637194",
+    "src/v3_blend.py": "5f32b460045a9cec00a6ab343838e4ed78f1e3715fbeb49999459a9b410cf2f2",
+    "src/v3_strength.py": "e2c36a38c3d5130537ddd677458d7c9972891e314fb86977c9c757c39d83f793",
+    "configs/final.json": "07799a5cd8d8372ab4c6dc5f9e4a60d0893101953a494bffd6d49a632a57bb08",
+    "configs/e015.json": "8b82ab3b0515f89c572a6788f7025153a26920a6bd31dfb2e13b2feb7923866b",
+    "configs/e016.json": "4126dc5744d923e4f91c86649ccbe05980286b0e5684191a7a9a84aa65dd7d2b",
+    "data/open_matches.parquet": "6a73b71c735d6938ab7fc8bbb28d19c60c0d1fb3042ca40836956bfc7707d6ee",
+    "data/core_matches.parquet": "b29d54ec78b8ebc6514892ec562ca21e0bc45aef663bbe14f885f36509fa970a",
+    "data/feed1_events.parquet": "ea26ecef7840e5ed26bb8a20b6fbdb4b7179f135bd6ba849bb28b8b2864c3e8d"
+  }
+}

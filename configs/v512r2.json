@@ -1,0 +1,31 @@
+{
+  "id": "V512R2",
+  "hypothesis": "Independent modeling of match totals and conditional allocation improves match tempo forecasting",
+  "control": "V417S1.eps1e5",
+  "matched_control": "independent side Poisson models on same completed pairs and result-history inputs",
+  "variants": [
+    "joint",
+    "goals_specialist",
+    "corners_specialist",
+    "matched_direct"
+  ],
+  "folds": "F1-F3",
+  "cutoffs": [
+    "2025-03-01",
+    "2025-06-01",
+    "2025-09-01"
+  ],
+  "release": "kickoff + 3h synthetic assumption",
+  "seed": 42,
+  "criteria": "same ID and target masks; mean 30 paired error ratios below one promotes winner, bootstrap uncertainty separately",
+  "stopping": "invalid IDs, nonfinite predictions, unavailable training labels or failure",
+  "budget_seconds": 7200,
+  "hashes": {
+    "scripts/run_v512.py": "2f275445549f2c93b3630ea011fbf2bde2efadbad80cd0ba40f666818a6aa554",
+    "src/total_share.py": "a03016d13cef0b57aed7aad46c0709ceaa7ce7c8a563cdac93e65f652affeb5c",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "configs/e011_protocol.json": "1c0da9a2332042c7483eeec2394d6df8fc957a3e2df57806fba69f46f94cf7ca",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  },
+  "previous_attempt": "V512R1 failed assembling variants after F1: ndarray has no to_numpy"
+}

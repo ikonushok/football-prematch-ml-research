@@ -1,0 +1,11 @@
+{
+  "experiment_id": "V417RAW4",
+  "hypothesis": "second independent raw development replay of stabilized model",
+  "control": "V417S1.eps1e5",
+  "folds": "F1-F3",
+  "seed": 42,
+  "delay_hours": 3,
+  "tolerance": 1e-06,
+  "limits": "exploratory tolerance; 1e-8 remains required for V417; one replay; reserve untested",
+  "runner_sha256": "20c4f05ae732a0fea26fb331f3b92dd4225849ca186c5b71175c7e56b28f4486"
+}

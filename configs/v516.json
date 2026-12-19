@@ -1,0 +1,27 @@
+{
+  "id": "V516",
+  "question": "Which independently trained Poisson learner families best explain result-only histories?",
+  "baseline": "V508W.fixed01",
+  "variants": [
+    "hist",
+    "lightgbm",
+    "catboost",
+    "xgboost",
+    "glm",
+    "gam"
+  ],
+  "variant_budget_exception": "all six fixed, prespecified model-family controls are required for common-input comparison",
+  "folds": "F1-F3",
+  "availability_hours": 3,
+  "seed": 42,
+  "tree_iterations": 120,
+  "glm": "converged L-BFGS, additive hinges on eight EWMA features",
+  "criteria": "same ID and masks; mean paired 30-score under one changes leader; bootstrap descriptive",
+  "budget_seconds": 7200,
+  "hashes": {
+    "scripts/run_v516.py": "8943ebe1ea188a7c5e130e928038ef761fb6fecb283640a9c62a407ca3d01c13",
+    "src/learner_families.py": "67e1e7462fc3f7b2f538928cbdb46086b1aa171e27a08af8b3912e9fa290e065",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  }
+}

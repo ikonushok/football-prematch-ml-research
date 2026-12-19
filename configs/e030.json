@@ -1,0 +1,7 @@
+{
+  "id": "E030",
+  "reference": "R11C.corrected",
+  "start": "2025-09-01",
+  "end": "2025-12-01",
+  "protocol": "Two independent offline F3 pipeline replays. Exact IDs and dtype, finite nonnegative expectations, tolerance 1e-8, 6h 16 CPU 64 GB per run. No H2 evaluation. Synthetic schema and state tests."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "V502",
+  "goal": "Audit available paired open-match statistics by field, side, competition and month",
+  "data": "V302 pre-December development only",
+  "no_model_fitting": true,
+  "budget_seconds": 600,
+  "limitation": "actual provider publication times and units cannot be inferred",
+  "hashes": {
+    "scripts/run_v502.py": "de78fe585c0f82756ab04b7c8ecb860e4f114789b963cfc4f7958f65229dc19f",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  }
+}

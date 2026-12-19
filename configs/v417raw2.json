@@ -1,0 +1,14 @@
+{
+  "experiment_id": "V417RAW2",
+  "hypothesis": "rebuild V407 forecasts from employer development data",
+  "control": "V407.full",
+  "folds": "F1-F3",
+  "seed": 42,
+  "delay_hours": 3,
+  "tolerance": 1e-08,
+  "budget_seconds": 7200,
+  "stopping": "ID, feature, temporal or numerical mismatch",
+  "limits": "one replay, V417 requires two leader and reserve runs, memory and output checks",
+  "runner_sha256": "06ef1f9acc8191cef9b4b8abcd06dc8f9a1bc1e64ebaa31a50b71bb936aa74fa",
+  "change": "Import run_v401 before numpy so BLAS environment is frozen before library initialization"
+}

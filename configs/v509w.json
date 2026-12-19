@@ -1,0 +1,28 @@
+{
+  "id": "V509W",
+  "hypothesis": "Nested chronological selection of hierarchical model weight improves fixed 10% blend",
+  "baseline": "V509.blend10",
+  "variants": [
+    "global",
+    "per_target"
+  ],
+  "global_grid": [
+    0,
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "folds": "F1-F3",
+  "inner": "prior month, first 15 days fit base weights, remaining days fit contribution; structural model trained before previous quarter",
+  "seed": 42,
+  "criteria": "same ID and masks; any paired score under 1 changes leader, bootstrap descriptive",
+  "budget_seconds": 7200,
+  "hashes": {
+    "scripts/run_v509w.py": "25114b956a48719cb30a12e7c12350a303a5db60565a8308184c52e98a3b5bd2",
+    "src/hierarchical_penalties.py": "d933fc8b05604b13180304ef289e84f2834b622b9ef2739c8f76997209ef9942",
+    "src/structural_poisson.py": "6b9e660be3ee529390b2907e7ab4dfb4a6bae77ea87063c27cfe14c5bcfd697f",
+    "src/v3_blend.py": "664c422ab4362cf6b39f87081c7780593618da55687b539ba6a2815c3bb6c33e",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  }
+}

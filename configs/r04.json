@@ -1,0 +1,9 @@
+{
+ "id":"R04","reference":"R02.BPSDC","primary":"full_plus_all",
+ "protocol":"Poisson HistGBDT E013; F1-F3; seed 42; synthetic +3h. Replace Elo on B and add to B and full separately. Combined block primary vs full. All other comparisons exploratory.",
+ "ratings":"Pi scale 3 rate .035 cross .7; Berrar-inspired bounded logistic 5, home/away priors 1.4/1.1 rate .08; monthly global PageRank loser to winner, draw half each, damping .85; monthly ridge Massey penalty 5.",
+ "steps":[0.01,0.03,0.05,0.08,0.12],
+ "selection":"E015 half-life 180. Minimize mean of four Poisson deviances on previous three months of released core labels using chronological direct forecasts. Replace D in full.",
+ "segments":"Minimum team appearances 0, 1-5, 6+; change of league since last available appearance (proxy only)",
+ "rule":"Score <=0.9975, two winning folds, upper 7-day CI <1, no metric ratio >1.05. Report 14/28 days. No December or spring evaluation."
+}

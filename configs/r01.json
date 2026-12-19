@@ -1,0 +1,1 @@
+{"ids":["E012R01","E012S24R01","E027R01","E028R01"],"rule":"Inner labels must be available strictly before outer decision. Keep external masks, original budgets and thresholds. Full refit. Compare old/new selections, weights, metrics and ID masks.","folds":"configs/e005.json","seed":42}

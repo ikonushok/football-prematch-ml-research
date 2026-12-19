@@ -1,0 +1,5 @@
+{
+ "id":"R09","reference":"R08.blend","families":["hist","catboost","lightgbm","xgboost","poisson_glm"],
+ "protocol":"F1-F3 +3h. B=E013, rich=R06 matched by target. Fixed E026 Poisson configurations, 120 rounds or standardized ridge GLM .01, seed 42, no tuning. Lowest paired score <1 vs R08 wins. Also compare to R06. Bootstrap blocks 7/14/28 days. CPU 4 threads.",
+ "cost":"Fit and predict include preprocessing. Process RSS sampled every 50 ms during each family, including resident data. Bias = forecast minus observed."
+}

@@ -1,0 +1,17 @@
+{
+  "ids": [
+    "V417RES1",
+    "V417RES2"
+  ],
+  "model": "V321.joint",
+  "fold": "F3",
+  "seed": 42,
+  "source": "raw development data for replay, frozen parameters reconstructed from registered development artifacts",
+  "tolerance": 1e-08,
+  "budget_seconds": 7200,
+  "limitations": "two independent processes, development only, no full F1-F3 rebuild",
+  "hashes": {
+    "scripts/run_v417_reserve.py": "2243a36a2a308333cc5115304955e3d7a37526daaad42ebbeb09359dd84818b6",
+    "scripts/run_v335.py": "db78dec0dc131bcbb7bcf1181549e220af9fcdc26710f901194f78b52ab9a7f0"
+  }
+}

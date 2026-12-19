@@ -1,0 +1,11 @@
+{
+  "id": "V501",
+  "goal": "audit frozen leaders, IDs, target masks, ranking and raw-replay agreement",
+  "baseline": "V417S1.eps1e5",
+  "folds": "F1-F3",
+  "tolerance": 1e-08,
+  "seed": 42,
+  "budget_seconds": 600,
+  "no_model_fitting": true,
+  "runner_sha256": "d3ae3f37c44cf6280b55d88ee27ed7a921bf9b1e023ae45a6abc4e49d2c6db8f"
+}

@@ -1,0 +1,13 @@
+{
+  "experiment_id": "V417RAW1",
+  "hypothesis": "rebuild V407 forecasts from employer development data",
+  "control": "V407.full",
+  "folds": "F1-F3",
+  "seed": 42,
+  "delay_hours": 3,
+  "tolerance": 1e-08,
+  "budget_seconds": 7200,
+  "stopping": "ID, feature, temporal or numerical mismatch",
+  "limits": "one replay, V417 requires two leader and reserve runs, memory and output checks",
+  "runner_sha256": "063c77cc2facf79835928525cdd1bbb5f08f46c130ac88e80da596ddd8c0d0f9"
+}

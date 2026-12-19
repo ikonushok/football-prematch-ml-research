@@ -1,0 +1,42 @@
+{
+  "id": "V508",
+  "hypothesis": "Estimate score-driven attack, defence and decay from training to improve frozen match predictions",
+  "baseline": "V509.blend10",
+  "controls": [
+    "static",
+    "fixed"
+  ],
+  "variants": [
+    "optimized",
+    "season_reset",
+    "blend10"
+  ],
+  "training": "fit last 730 days only; predict history with point-in-time released result state",
+  "folds": "F1-F3",
+  "availability_hours": 3,
+  "seed": 42,
+  "season_reset": 0.7,
+  "bounds": {
+    "attack": [
+      0,
+      0.3
+    ],
+    "defence": [
+      0,
+      0.3
+    ],
+    "half_life_days": [
+      30,
+      1000
+    ]
+  },
+  "criterion": "any mean 30 paired error score below 1 promotes winner, bootstrap uncertainty separate",
+  "budget_seconds": 7200,
+  "numba": "optional acceleration; pure Python fallback",
+  "hashes": {
+    "scripts/run_v508.py": "2f4cd72ed2aaa5af5bd727e91532372021299c178173152a88617f24be9ebf92",
+    "src/gas_count.py": "89880d62b3ba69e05992aa5709349ba91dbbe5d79dab7c1f5e27705742e26cac",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  }
+}

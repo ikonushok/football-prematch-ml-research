@@ -1,0 +1,7 @@
+{
+ "id":"R06","reference":"R05.frequency","primary":"adjusted",
+ "variants":["quality","adjusted"],
+ "protocol":"Frozen F1-F3 E013 estimator seed 42 +3h. Keep R05 corners. Lowest paired macro score below 1 wins. Bootstrap blocks 7/14/28 days.",
+ "features":"EWMA90 for/against xG per shot, goals per shot with 1/10 prior. Add xG divided by past opponent xG allowed and conceded xG divided by past opponent creation. Floor 0.25.",
+ "bins":[2.5,3.0]
+}

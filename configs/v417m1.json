@@ -1,0 +1,11 @@
+{
+  "experiment_id": "V417M1",
+  "scope": "Reproduce V407 meta stacking from V403 saved predictions on F1-F3",
+  "baseline": "V407.full",
+  "tolerance": 1e-08,
+  "seed": 42,
+  "time_budget_seconds": 600,
+  "criteria": "same IDs, strict released inner labels, finite nonnegative values and exact predictions",
+  "limitations": "Not a raw data replay; does not close V417",
+  "runner_sha256": "21fc481c0033f17114054882f207585ff00e82d5979eba27d081d4ff785c6245"
+}

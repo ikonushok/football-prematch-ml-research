@@ -1,0 +1,25 @@
+{
+  "id": "V519",
+  "hypothesis": "Bias correction or reducing median component improves expected values and aggregate score",
+  "baseline": "V417S1.eps1e5",
+  "variants": [
+    "calibrated",
+    "mean_only",
+    "half_mean"
+  ],
+  "folds": "F1-F3",
+  "inner": "prior month, first 15 days fit weights and remaining days estimate means, release gate",
+  "seed": 42,
+  "criteria": "same IDs, 30-loss paired score under 1 changes leader, intervals descriptive",
+  "budget_seconds": 600,
+  "hashes": {
+    "scripts/run_v519.py": "17428a7f519f353c3cb06d33deaaa4a3c12df8f860cf227d57e911e7ec09ac04",
+    "src/v3_blend.py": "664c422ab4362cf6b39f87081c7780593618da55687b539ba6a2815c3bb6c33e",
+    "experiments/results/V403/inner_F1.parquet": "6b539195dff294bf35009090fc61fc4dda2d2b9f6532af722131cfb60b0b4f1b",
+    "experiments/results/V403/inner_F2.parquet": "aaebc9dd505ab6037cdf9a3c729a7d6baac9921983664438b67c38a8e1e5073e",
+    "experiments/results/V403/inner_F3.parquet": "bbf8f3702484537000444d592924079ebf40160c42530cc904916a46d1ac1bca",
+    "experiments/results/V303A/F1.parquet": "6ad74f4c7c912b8d64a0d132d0bb2b803dc645ab9b651170fe9646bde52a8ab6",
+    "experiments/results/V303A/F2.parquet": "3f550f97197480892cfb631330e520a3d34319696aa695bbbb616b733772dc6d",
+    "experiments/results/V303A/F3.parquet": "1ae24b4230481277cd7daf7d1114fd357b5c58f18a5d4a284ece16c1dd8e0da2"
+  }
+}

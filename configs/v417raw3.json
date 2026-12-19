@@ -1,0 +1,11 @@
+{
+  "experiment_id": "V417RAW3",
+  "hypothesis": "rebuild numerically stabilized V417S1 from raw employer development data",
+  "control": "V417S1.eps1e5",
+  "folds": "F1-F3",
+  "seed": 42,
+  "delay_hours": 3,
+  "tolerance": 1e-06,
+  "limits": "exploratory tolerance; 1e-8 remains required for V417; one replay; reserve untested",
+  "runner_sha256": "3ee3be172dac8545508e8dd87f40fd2566fc0ce3944953fc7b0ed9707ec4461b"
+}

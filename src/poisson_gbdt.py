@@ -21,6 +21,7 @@ def fit_poisson_gbdt_models(
     features: pd.DataFrame,
     targets: pd.DataFrame,
     *,
+    target_names: tuple[str, ...] = TARGETS,
     feature_columns: list[str] | None = None,
     sample_weights: dict[str, pd.Series] | None = None,
     learning_rate: float,
@@ -30,7 +31,7 @@ def fit_poisson_gbdt_models(
     l2_regularization: float,
     random_state: int | None = None,
 ) -> tuple[dict[str, Pipeline], list[str]]:
-    """Fit four independent train-fold-only imputer/Poisson GBDT pipelines."""
+    """Fit independent train-fold-only imputer/Poisson GBDT pipelines."""
     parameters = (learning_rate, max_iter, max_leaf_nodes, min_samples_leaf, l2_regularization)
     if not np.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("learning_rate must be finite and positive")
@@ -43,13 +44,15 @@ def fit_poisson_gbdt_models(
     _validate_features(features, columns)
     if not targets.index.is_unique or set(targets.index) != set(features["match_id"]):
         raise ValueError("Feature and target match_id sets must agree exactly")
-    missing_targets = [target for target in TARGETS if target not in targets.columns]
+    if not target_names or not set(target_names).issubset(TARGETS):
+        raise ValueError("Invalid targets")
+    missing_targets = [target for target in target_names if target not in targets.columns]
     if missing_targets:
         raise ValueError(f"Missing target columns: {', '.join(missing_targets)}")
 
     matrix = features.set_index("match_id").loc[targets.index, columns]
     models: dict[str, Pipeline] = {}
-    for target in TARGETS:
+    for target in target_names:
         y = pd.to_numeric(targets[target], errors="raise")
         valid = y.notna()
         if not valid.any():

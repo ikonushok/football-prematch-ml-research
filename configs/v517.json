@@ -1,0 +1,31 @@
+{
+  "id": "V517",
+  "hypothesis": "Ordered last-ten team match histories add signal beyond aggregated result features",
+  "baseline": "V508W.fixed01",
+  "controls": [
+    "no_sequence",
+    "reversed"
+  ],
+  "variants": [
+    "sequence",
+    "blend10"
+  ],
+  "history": "released goals and corners for/against with missingness and venue, last ten; strict release<kickoff",
+  "architecture": "shared 24-unit GRU, 64-unit dense head, joint Poisson means",
+  "epochs": 5,
+  "batch_size": 1024,
+  "optimizer": "Adam 0.001",
+  "folds": "F1-F3",
+  "availability_hours": 3,
+  "seed": 42,
+  "criteria": "same ID and masks; mean paired 30-score under one changes leader; bootstrap descriptive",
+  "budget_seconds": 7200,
+  "dependency": "optional installed CPU PyTorch; fallback incumbent and V516 HistGBDT",
+  "hashes": {
+    "scripts/run_v517.py": "3e4d22c8fa4ed975daa4cc4710188e4b3a43047bab67ccd0315873118cf9bccf",
+    "src/match_sequences.py": "942453d3555cb89db96f9c2f8c18514483e7d16b50f4d5235943e236aab39d8d",
+    "src/sequence_count.py": "8836a58f8509d81edc60150144a88408b5f2dc21d0f13ee51be282d883f098c9",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  }
+}

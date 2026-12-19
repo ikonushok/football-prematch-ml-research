@@ -1,0 +1,30 @@
+{
+  "id": "V408R2",
+  "hypothesis": "activity features improve one or both base learners in a fixed three-family ensemble",
+  "control": "V407.full",
+  "feature_control": "base same ensemble",
+  "variants": [
+    "base",
+    "hist_only",
+    "glm_only",
+    "both",
+    "all"
+  ],
+  "folds": "F1-F3, previous quarter available labels for weights",
+  "seed": 42,
+  "time_budget_seconds": 900,
+  "policy": "research partial; not eligible for automatic promotion",
+  "stop": "component IDs, temporal overlap, nonfinite predictions or optimizer failure",
+  "input_hashes": {
+    "scripts/run_v408r2.py": "3c4482bc0d9d0802154bddd9561340220f2e38d05d3415de112baad255ade30d",
+    "scripts/run_v408_v414.py": "dae38999a9ff688e1eea922c7fb7c6bbd9d84f978a6a9cbdd4ae53ff51b3bb82",
+    "experiments/results/V303/full/F0.parquet": "cbd0815fc53c778208c113dd7f79cac4f261bc5d7c0a47e6406edf93e86611a4",
+    "experiments/results/V303/full/F1.parquet": "eb1749bff52a7cfef9d3deaaca8a4e423e1b272d714a7ef796d1afcdfd5837a3",
+    "experiments/results/V303/full/F2.parquet": "065d9eee2440cbb18c6240cbda360d9d5794113b3c7839a2251601ee5f18a69a",
+    "experiments/results/V303/full/F3.parquet": "0078c98c2727f0a448106066b42a9e2294faaeb4fb26ff85cda4afae9f88c322",
+    "experiments/results/V408R1/components/activity/F0.parquet": "0b297209ce60a42bde4acae87e8fe78be21362b040e45a1628ef02b6691c1010",
+    "experiments/results/V408R1/components/activity/F1.parquet": "c736c358b4d4b59bab052f3a043acf1165cc5260e11b200e01819207ad883e17",
+    "experiments/results/V408R1/components/activity/F2.parquet": "691980cc5ae9b392b416b982bf7c25f8193a49d769ea689503c1dade8c189f1b",
+    "experiments/results/V408R1/components/activity/F3.parquet": "2d32b57a2984558502ddd2e6661d2003a0ba5b791fae6bd3a68c716f8cf11844"
+  }
+}

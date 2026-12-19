@@ -1,0 +1,5 @@
+{
+ "id":"R08","reference":"R06.adjusted","primary":"blend","variants":["blend","median"],
+ "protocol":"Same R06 inputs by target, HistGBDT seed 42 +3h. F1-F3 frozen. Previous quarter forward OOF restricted to released core labels. Separate weights by family, minimize mean ratio of five errors to Poisson, ties prefer lower weight. Positive floor 0.000001. Paired score <1 wins.",
+ "weights":[0,0.025,0.05,0.1,0.15,0.2,0.3,0.4,0.5,0.75,1]
+}

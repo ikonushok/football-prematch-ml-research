@@ -1,6 +1,6 @@
 # Roadmap полноценного исследования football-prematch-ml-research
 
-**Редакция:** 17 декабря 2026 г. | **Статус:** E011–E028 проверены в указанном объёме, следующая ветка E010.
+> Архивная версия от 17 декабря 2026 года. Действующий документ — [дорожная карта v2](roadmap_v2.md).
 
 ## 0. Назначение, область и источники истины
 
@@ -29,7 +29,7 @@
 - Spring 2026 (01.03–31.05) исключена из разработки и выбора. Окончательный fit — до весеннего cutoff по договору работодателя (`< 2026-03-01 00:00 UTC` и availability gate; сверить оригинал). Spring results могут обновлять state только в разрешённой работодателем последовательной симуляции финального исполнения.
 - Bookmaker odds запрещены в любой форме, включая производные и внешние наборы с odds. Same-match statistics/events, итоговые standings, будущие snapshots запрещены.
 - CPU-only; финальный clean run ≤6 ч, ≤16 CPU, ≤64 GB RAM. Целевой инженерный запас — ≤3 ч и ориентир ≤48 GB RSS, измеряемые на сопоставимой среде; не выдавать оценку за измерение. Общий бюджет исследования отдельно от ограничения финального исполнения.
-- Ровно два ноутбука в локальном проекте: неизменяемый `notebooks/take_home.ipynb` и итоговый `notebooks/final_solution.ipynb`. Все исследовательские запуски через `scripts/`, reusable logic — `src/`, тесты — `tests/`, configs — `configs/`. Не добавлять исследовательские notebooks; сохранённый EDA используется как evidence.
+- Три ноутбука в локальном проекте — `notebooks/data_audit_v2.ipynb`, неизменяемый `notebooks/take_home.ipynb` и итоговый `notebooks/final_solution_v2.ipynb`. Все исследовательские запуски через `scripts/`, reusable logic — `src/`, тесты — `tests/`, configs — `configs/`. Не добавлять исследовательские notebooks; сохранённый EDA используется как evidence.
 - Не менять оригинальные файлы работодателя, не выполнять чужие репозитории и не изучать их datasets. Без Git/push без отдельного разрешения. Финальный обязательный путь без сети; новые зависимости только с обоснованием.
 
 ## 1. Цикл I: baseline и исторические контрольные точки — завершён
@@ -369,7 +369,7 @@ Lock manifest: experiment ID, selection rationale, feature blocks и versions, t
 
 ## 9. Финализация: submission — только после G5
 
-- Создать второй и последний notebook `notebooks/final_solution.ipynb`. В notebook — краткая постановка, config, вызовы переиспользуемых модулей, пояснения, диагностика исполнения, без дублирования research code. Не изменять `take_home.ipynb`.
+- Создать второй и последний notebook `notebooks/final_solution_v2.ipynb`. В notebook — краткая постановка, config, вызовы переиспользуемых модулей, пояснения, диагностика исполнения, без дублирования research code. Не изменять `take_home.ipynb`.
 - Зафиксированная модель обучается на разрешённой истории до весеннего cutoff с availability gate; preprocessing и model parameters заморожены. Spring dataset читается только на стадии реального employer evaluation / разрешённого final prediction run; оценочные labels не используются для выбора, допустимы только completed-match state updates по контракту. Если spring данных нет, тестировать на synthetic fixtures и разрешённом replay без выдачи его за spring validation.
 - Последняя ячейка записывает `predictions_spring.parquet` с колонками в точном порядке: `match_id`, `home_goals`, `away_goals`, `home_corners`, `away_corners`; один row на core ID, dtype match_id сохранён, нет missing/extra/duplicate IDs, все predictions numeric finite nonnegative. Проверить соответствие пути в оригинальном README_RU.md. Итоговое сохранение после assertions, без частичного ложного success artifact.
 - `requirements.txt` minimal sufficient, versions зафиксированы, clean CPU execution, без mandatory network. Downloader только при реально используемых внешних данных. Измерить end-to-end wall time, peak RSS и threads в среде сопоставимой с 16 CPU / 64 GB; профилирование доступной macOS не доказывает лимит employer machine. Проверить cold cache и offline fallback, учитывать подготовку raw sources, training и inference вместе.

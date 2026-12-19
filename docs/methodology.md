@@ -149,7 +149,7 @@ Primary decision metric должна соответствовать задани
 - `experiments/` хранит реестр и результаты;
 - `notebooks/` содержит только baseline работодателя и финальное решение.
 
-Каждый вариант сначала реализуется в `src/`, затем запускается через `scripts/` под отдельным experiment ID. Лучший подтверждённый вариант только в конце оформляется в `notebooks/final_solution.ipynb`. Этот notebook остаётся коротким orchestration/reporting layer и не дублирует алгоритмы из `src/`.
+Каждый вариант сначала реализуется в `src/`, затем запускается через `scripts/` под отдельным experiment ID. Лучший подтверждённый вариант только в конце оформляется в `notebooks/final_solution_v2.ipynb`. Этот notebook остаётся коротким orchestration/reporting layer и не дублирует алгоритмы из `src/`.
 
 Полный контракт каталогов находится в `docs/code_organization.md`.
 

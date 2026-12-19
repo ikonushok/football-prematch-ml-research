@@ -7,7 +7,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 from scipy import sparse
 
-VERSION = "e019-v1"
+VERSION = "e019-v2"
 MAX_CODES = 1024
 
 
@@ -31,7 +31,7 @@ def scan_events(path, matches, batch_size=1_000_000):
     ids = pd.Index(matches.match_id)
     if not ids.is_unique:
         raise ValueError("Duplicate matches")
-    avail = pd.to_datetime(matches.availability_time, utc=True).astype("int64").to_numpy() // 1_000_000
+    avail = pd.to_datetime(matches.availability_time, utc=True).to_numpy(dtype="datetime64[ms]").astype("int64")
     pf = pq.ParquetFile(path)
     cols = ["match_id", "event", "side", "event_time", "seq", "period", "zone", "clock_time"]
     matrix = sparse.csr_matrix((len(ids), MAX_CODES * 3), dtype=np.int64)
@@ -49,7 +49,7 @@ def scan_events(path, matches, batch_size=1_000_000):
         d = batch.take(keep).to_pandas()
         r = row[keep]
         audit["development_rows"] += len(d)
-        time = pd.to_datetime(d.event_time, utc=True).astype("int64").to_numpy() // 1_000_000
+        time = pd.to_datetime(d.event_time, utc=True).to_numpy(dtype="datetime64[ms]").astype("int64")
         gate = d.event_time.notna().to_numpy() & (time < avail[r])
         audit["after_gate"] += int((~gate).sum())
         d, r, time = d.loc[gate].reset_index(drop=True), r[gate], time[gate]
