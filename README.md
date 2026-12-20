@@ -41,7 +41,9 @@ Reproducible pre-match football forecasting with point-in-time feature engineeri
 1. Установить зависимости из [requirements.txt](requirements.txt) в окружение Python 3.11.
 2. Проверить наличие входных данных:
    - исторические файлы в `data/`;
-   - весенние файлы того же формата в `data/spring/` (их кладёт заказчик при оценке);
+   - весенние файлы того же формата в `data/spring/` (их кладёт заказчик при оценке).
+     Обязательны `core_matches.parquet` и `open_matches.parquet`; `feed1_events.parquet` опционален
+     (без него признаки ленты аккуратно уходят в NaN-фолбэк); feed2/feed3 конвейер не читает;
    - четыре замороженных кэша метавесов в `experiments/results/` (V303/full/F3, V403/outer_F3, V408R1/components/activity/F3, V409R1/components/without_league/F3 — их sha256 зафиксированы в [записи V612](experiments/results/V612/run_status.json)).
 3. Запустить ячейки [финального ноутбука](notebooks/final_solution_v2.ipynb) по порядку из корня проекта или каталога `notebooks/`. В последней ячейке записывается `predictions_spring.parquet` в корень проекта.
 
