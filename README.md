@@ -7,6 +7,7 @@ Reproducible pre-match football forecasting with point-in-time feature engineeri
 - **Реализация:** [src/v6_release.py](src/v6_release.py) (`solve_v6`); ноутбук вызывает её поэтапно.
 - **Финальный ноутбук:** [final_solution_v2.ipynb](notebooks/final_solution_v2.ipynb) — выполняется сверху вниз, в последней ячейке пишет `predictions_spring.parquet`; резервный R11C-путь сохранён флагом `RESERVE`.
 - **Отчёт о решении для заказчика:** [customer_report.html](customer_report.html) — наглядный, со схемами и глоссарием (открывается в браузере).
+- **Ретроспектива исследования:** [«Ограничения и уроки»](docs/research_report.md#ограничения-и-уроки) — количественная таблица «прирост vs. цена в экспериментах» и выводы по логике отбора моделей.
 
 ## Текущий статус
 
