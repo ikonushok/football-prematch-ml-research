@@ -1,0 +1,14 @@
+{
+  "id": "V608",
+  "question": "Do availability-gated pressure/territory proxies from tbox, f3e, acrs, pas, poss carry stable signal about total goals and total corners?",
+  "baseline": "diagnostic, no predictive baseline",
+  "admission": "after V606, under owner availability decision 2026-12-20; semantics unverified, neutral names",
+  "features": "created sums, EWMA sums, attack x defense clashes, style relatives per channel",
+  "folds": "F1-F3",
+  "criteria": "sign-stable per-fold correlation with totals on core evaluation matches",
+  "seed": 42,
+  "hashes": {
+    "scripts/run_v608_v609.py": "d6e775b4393c014aa3def7e8b48f783fa95b776261572e2363ad075397e8d270",
+    "src/stat_channel_history.py": "9a54430075f76fb8a4140757287e9f375a01187da9533b64a2795175e38f2c06"
+  }
+}

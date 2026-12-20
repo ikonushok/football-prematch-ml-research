@@ -6,7 +6,7 @@
 
 Этот документ заменяет прежний линейный roadmap выполнения тестового задания. Цель — не просто получить модель лучше исходного baseline, а установить, какие источники информации, способы представления футбольного процесса, статистические модели и ML-архитектуры действительно улучшают прогноз четырёх условных математических ожиданий вне обучающей выборки.
 
-Основания: предоставленный аудит E000–E009; предыдущая версия roadmap; [test_assignment.md](test_assignment.md), [data_dictionary.md](data_dictionary.md), [validation_protocol.md](validation_protocol.md), [leakage_audit.md](leakage_audit.md), [methodology.md](methodology.md), [research_report.md](research_report.md), [method_comparison.md](method_comparison.md), [реестр экспериментов](../experiments/experiment_log.csv), [гипотезы](../experiments/hypotheses.md), [сводка метрик](../experiments/metrics_summary.md), обзоры в `literature/`, [AGENTS.md](../AGENTS.md). Оригинальные требования работодателя имеют приоритет. Обзоры сторонних работ — источник гипотез, а не воспроизведённых результатов на наших данных.
+Основания: предоставленный аудит E000–E009; предыдущая версия roadmap; [test_assignment.md](test_assignment.md), [data_dictionary.md](data_dictionary.md), [validation_protocol.md](validation_protocol.md), [leakage_audit.md](leakage_audit.md), [methodology.md](methodology.md), [research_report.md](research_report.md), [method_comparison.md](method_comparison.md), [реестр экспериментов](../experiments/experiment_log.csv), [гипотезы](../literature/research_hypotheses.md), [сводка метрик](../experiments/metrics_summary.md), обзоры в `literature/`, [AGENTS.md](../AGENTS.md). Оригинальные требования работодателя имеют приоритет. Обзоры сторонних работ — источник гипотез, а не воспроизведённых результатов на наших данных.
 
 **Задача текущего изменения:** планирование, без изменения реализации и запуска моделей. Все новые ID и численные правила ниже являются предложением к предварительной регистрации, а не фактом выполнения. Исторические результаты сохраняются. Не следует переписывать старые артефакты, чтобы они соответствовали новой методологии.
 
@@ -58,7 +58,7 @@ EDA зафиксировал 304 330 open matches, 71 724 core matches, 81 ст�
 
 ## 2. Перерегистрация гипотез
 
-Статус исполнения эксперимента и статус научной гипотезы — разные сущности. Не редактировать прежние результаты; обновить интерпретацию в `experiments/hypotheses.md` и производных документах.
+Статус исполнения эксперимента и статус научной гипотезы — разные сущности. Не редактировать прежние результаты; обновить интерпретацию в `literature/research_hypotheses.md` и производных документах.
 
 | ID | Состояние после цикла I | Продолжение / критерий проверки |
 |---|---|---|
@@ -417,7 +417,7 @@ Roadmap — граф зависимостей, не линейный списо�
 | `docs/data_dictionary.md`, `docs/source_inventory.md` | Проверенные физические поля, source fingerprints, семантика/coverage/availability; не угадывать названия |
 | `docs/methodology.md`, `docs/method_comparison.md` | Формулы, размерности, предпосылки, модели и factorial ablation plan |
 | `docs/research_report.md` | Измеренные результаты, причины ошибок, OOF diagnostics и limitations; не переписывать планы как результаты |
-| `experiments/hypotheses.md` | H01–H21, preregistered tests, корректная интерпретация H08/H09/H10/H12 |
+| `literature/research_hypotheses.md` | H01–H23, preregistered tests, итоговые вердикты |
 | `experiments/experiment_log.csv` | E000–E009 historical intact, E002S24 сохранён, E010 blocked/deferred, E011+ и variant IDs после регистрации; не выдумывать метрики |
 | `experiments/metrics_summary.md` | Исторические и новые comparisons в отдельном scope; December — historical benchmark |
 | `experiments/results/<ID>/` | run_status, metrics, config/manifest, OOF predictions, diagnostics, logs, resource usage; holdout_private отдельно |

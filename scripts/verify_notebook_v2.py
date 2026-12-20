@@ -29,6 +29,13 @@ def verify():
         for name in ("core_matches","open_matches","feed1_events"):
             path=root/"data"/(name+".parquet")
             (work/"data"/path.name).symlink_to(path)
+        # Замороженные кэши метавесов v6 (src/v6_release.FROZEN_CACHES) нужны этапам 5/9 и 9/9.
+        for rel in ("V303/full/F3.parquet","V403/outer_F3.parquet",
+                    "V408R1/components/activity/F3.parquet",
+                    "V409R1/components/without_league/F3.parquet"):
+            dst=work/"experiments/results"/rel
+            dst.parent.mkdir(parents=True,exist_ok=True)
+            dst.symlink_to(root/"experiments/results"/rel)
         i=np.arange(180,dtype="int64")
         x=pd.DataFrame(dict(match_id=i+900000000,league_id=90000001,season_id=90000001,
                             home_team_id=90000001+i%10,away_team_id=90000001+(i+3)%10,

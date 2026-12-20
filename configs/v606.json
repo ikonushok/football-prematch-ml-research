@@ -1,0 +1,84 @@
+{
+  "id": "V606",
+  "question": "Do unused statistic channel groups add signal now that availability is admitted?",
+  "baseline": "V605.fixed_blend",
+  "groups": {
+    "pressure": [
+      "sbox",
+      "tbox"
+    ],
+    "blocks": [
+      "sblk"
+    ],
+    "defense": [
+      "clr",
+      "intc",
+      "tack"
+    ],
+    "chances": [
+      "sxgot",
+      "snpxg",
+      "nsh",
+      "nxg"
+    ],
+    "territory": [
+      "poss",
+      "pas"
+    ]
+  },
+  "variants": "5 groups alone + union + 5 leave-one-out",
+  "folds": "F1-F3",
+  "seed": 42,
+  "criteria": "paired 30-ratio score vs leader below one becomes leader",
+  "budget_seconds": 900,
+  "availability_contract": "owner decision 2026-12-20 (docs/availability_ledger.md)",
+  "component_source": "V504 caches (leader-independent), hashes verified",
+  "hashes": {
+    "scripts/run_v606.py": "b2c85bcf1c48154c49aeda5e4727c8572712a660932a357b011af30f94f6c7d4",
+    "experiments/results/V504/channel_features.parquet": "be94f9239c31a293206f169fd8115fb272393a4dd16dac0feed480b435189bfb",
+    "experiments/results/V504/components/pressure/F0.parquet": "21e9e07a0343c7603fc46de934f964458dd767b8e47722f1b344b191e53f9945",
+    "experiments/results/V504/components/pressure/F1.parquet": "63ddd4fb5958d80926cf8f3b1b996de7b18bbdd0d01eb857be377abe5dc3b615",
+    "experiments/results/V504/components/pressure/F2.parquet": "9a453f2f33216c603e15d4751eadfe5ac733ec3ffc2bfab20d6b8389e5eaed46",
+    "experiments/results/V504/components/pressure/F3.parquet": "251e01eb7e0a8700da053b337b4bbfb2429d065a53af07a70321584c3e530075",
+    "experiments/results/V504/components/blocks/F0.parquet": "da744ffbe4909e961f9459abe0da61e8132a1bd523e6323e8dae938b9875c9b4",
+    "experiments/results/V504/components/blocks/F1.parquet": "19b8b1b6a4f0259286726ff45fd00ababde5771d38734e41cd594a139f000e24",
+    "experiments/results/V504/components/blocks/F2.parquet": "53917d507eff073cbb35825d9a55b0db31985b8549b39a9e144716f7428d779d",
+    "experiments/results/V504/components/blocks/F3.parquet": "50a27ce6a23c1a1fabddb8c73e252ed11ed99a975bf20a82808c7bb48176d4da",
+    "experiments/results/V504/components/defense/F0.parquet": "1f095112078844f238b7620a614da16f8d3ec838e5f08d1f19407278270b9c43",
+    "experiments/results/V504/components/defense/F1.parquet": "9581ca849121bbbe839da6fcf665b4898eaae9f7a8a465eb9c9a6c5a712df83d",
+    "experiments/results/V504/components/defense/F2.parquet": "caa998db495063a3be87e20efd9de6ff4bddeafc15a15544b0b44c7c6cb8301f",
+    "experiments/results/V504/components/defense/F3.parquet": "fd35f21eb4953cbb58344eb67cc41e5f1e6041e08c7d0072a19900574cfb71a7",
+    "experiments/results/V504/components/chances/F0.parquet": "7c663f08917c8d5685329c031acbe79a5840cc84a1f497ea0b113a7d626f6df0",
+    "experiments/results/V504/components/chances/F1.parquet": "e0d4483b8ca90c8b8b3149c8330e27f7c6009274729acd0f9378fa32c4feed26",
+    "experiments/results/V504/components/chances/F2.parquet": "c6c57e58148b00c235b7caa34442036e220a2fb171984cb6a90471eb056c0ee6",
+    "experiments/results/V504/components/chances/F3.parquet": "a0785b515283618a7c32ddc27c46da8ace09cc4262891723bad8cab3fc64a48a",
+    "experiments/results/V504/components/territory/F0.parquet": "26de3d21be145a0119f17fce8c93f75dcc3732b31db5d69addb424ad467e65f6",
+    "experiments/results/V504/components/territory/F1.parquet": "a94ccf6452ed350d9ba90816ec04aa808c05ab65c3a5da8b456b8f436bf97b2e",
+    "experiments/results/V504/components/territory/F2.parquet": "29eae56d1573a3a5eb1bff694127fc39110c7fef750ecd3573927519af72353b",
+    "experiments/results/V504/components/territory/F3.parquet": "e3cb19d216a92272c3690d35e65bd37ffb8530cde376d60227ac95f7a4f3853f",
+    "experiments/results/V504/components/union/F0.parquet": "2adae1255c55b2ebf76223ff93ea867280231eafb4dc70635a97cfd5f8fecc23",
+    "experiments/results/V504/components/union/F1.parquet": "cfcb07378cdc3421d4e7cd850a0853b1b4e8639b1883a1d8f0251ae6509ef8d8",
+    "experiments/results/V504/components/union/F2.parquet": "cb196c8a206c12d99570e5173750be10a2a0ab2af251c7da13dd1fba3f201817",
+    "experiments/results/V504/components/union/F3.parquet": "754075f4ee23f6dfe9cb8285782deda31ca6d1d650f75aac4afe57d591893b31",
+    "experiments/results/V504/components/minus_pressure/F0.parquet": "917e8bf281f507f9eb83ef0de3a202fc16c9949ad68191bf11e6c43448247435",
+    "experiments/results/V504/components/minus_pressure/F1.parquet": "c99a6286a93a30789229ebd44b078a6141fc7fe88ed8f494de0a52e63560c15a",
+    "experiments/results/V504/components/minus_pressure/F2.parquet": "6b721a80b0eca126c6d4f9555b9139e5d482298953cd05c16ee20a656f437ddf",
+    "experiments/results/V504/components/minus_pressure/F3.parquet": "029d7be4772936b5190c96b5bb8351e735e7f09e26ba9274dcfc8c35eb371f12",
+    "experiments/results/V504/components/minus_blocks/F0.parquet": "17eba9c7d2b8f0a1c1c561ba166ebd28bc8ea9394fdfa4bab2c26ccbf38972c6",
+    "experiments/results/V504/components/minus_blocks/F1.parquet": "31790a048bdafd2a245ef41361d669df053bc4510ae56a548b65fbcee61a0a6a",
+    "experiments/results/V504/components/minus_blocks/F2.parquet": "2b726296ac9194a3d2582f6e48b2f08fc592218a78042bb17cac8003a4b99dc2",
+    "experiments/results/V504/components/minus_blocks/F3.parquet": "78028e2eb7a0f10933b57d00ee52fad4659480ae78d60f13bdd09165b464fc26",
+    "experiments/results/V504/components/minus_defense/F0.parquet": "b487d6f51bdebc7d4c97dd5e86f40f72f07185d5674dd174dcb5562a94c33f17",
+    "experiments/results/V504/components/minus_defense/F1.parquet": "9370130d1254766054e106f85207990c982f2239d0fb6949e4720a4332c2942a",
+    "experiments/results/V504/components/minus_defense/F2.parquet": "308e8b3d407de1565370fd5c1c58e6ba956475d2932fa72ba63412524a15db35",
+    "experiments/results/V504/components/minus_defense/F3.parquet": "63ee18fbbbebdcb315916c1d503ff7589ff0ff13aca0f3812a5735b07edbcced",
+    "experiments/results/V504/components/minus_chances/F0.parquet": "b1ef1f851a43bdff22cc5d6bbfb6e242b007119e02469e2b2346e85cf0aba41c",
+    "experiments/results/V504/components/minus_chances/F1.parquet": "584ad1e13d770d024493ad4926a92f80c42961667941ffe0090b98a2faaa5dd7",
+    "experiments/results/V504/components/minus_chances/F2.parquet": "258b42b959ef7566f665cda0e21603c9328ca8092d84600350cc194eb4d88a2e",
+    "experiments/results/V504/components/minus_chances/F3.parquet": "a10b50e3a86092de9e4d5fd10660a5bdf670ed8474e84101a57b082ccb2bf3c5",
+    "experiments/results/V504/components/minus_territory/F0.parquet": "3ff825ec1cfd406f70d4400cc338bd8c750db1eb78b6c72a0aa07dd53ab03776",
+    "experiments/results/V504/components/minus_territory/F1.parquet": "125ef5d39a7ab6d025fe5766b9d719ac0ee00d22bf5897649567d64640cb4362",
+    "experiments/results/V504/components/minus_territory/F2.parquet": "4883f9a1c42186fa30a33eebc707b368219eb397b273916c4c3ef17ae85dece9",
+    "experiments/results/V504/components/minus_territory/F3.parquet": "f5696560be650ce11e9d91cf1e2053c9eebd7edaa66fc4dfd993dd61c58b2bc0"
+  }
+}

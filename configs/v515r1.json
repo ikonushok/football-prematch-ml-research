@@ -1,0 +1,25 @@
+{
+  "id": "V515R1",
+  "hypothesis": "Match-sequence rhythm features (intervals, streaks, pressure profiles) carry signal beyond recording density and beyond bigram features",
+  "variants": [
+    "density (events count only)",
+    "rhythm (mean gap, max streak, top-code share)",
+    "pressure (late share, zone top share)",
+    "all",
+    "provider23 (feeds 2+3 shutoff control)"
+  ],
+  "bigram_reference": "V328 graph variant in experiments registry (identical folds; protocol differs, cited as reference only)",
+  "features": "per-match sequence stats aggregated into availability-gated expanding team means, overall and venue splits",
+  "learner": "single Poisson GLM on result-only base plus variant block, identical across variants",
+  "folds": "F1-F3",
+  "availability_hours": 3,
+  "seed": 42,
+  "criteria": "any mean paired 30-score under one changes leader; bootstrap descriptive",
+  "budget_seconds": 7200,
+  "hashes": {
+    "scripts/run_v515r1.py": "9a829b7a56072eba5e4f41a230e448f048dc196e8bb91183be92243092467f23",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607",
+    "experiments/results/V311/history/summary.parquet": "b6c02d6b9249ac82301491dfd94e75d96045413d0f55d32b49bbc206c60ea53d"
+  },
+  "predecessor": "V515: bincount weights length mismatch in scan_match_stats (gap not filtered by same-mask). R1 fixes indexing."
+}

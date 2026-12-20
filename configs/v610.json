@@ -1,0 +1,19 @@
+{
+  "id": "V610",
+  "question": "Are feed-1 event-code and zone transition semantics stable across folds, sides and leagues, so sequence and pressure-profile features may be admitted?",
+  "baseline": "diagnostic, no predictive baseline",
+  "scope": "feed 1 only; feeds 2/3 remain blocked per V514 coverage; no cross-provider semantics transfer",
+  "folds": "F1-F3 quarters starting 2025-03-01, same cutoffs as V514",
+  "splits": [
+    "global",
+    "side (home/away)",
+    "top-10 leagues by train transition volume"
+  ],
+  "vocabulary": "train-only per fold: top-128 event codes by train-pair frequency, all train zones",
+  "criteria": "stable if every subgroup with >= 50000 eval transitions has train->eval L2 <= max(0.2, 1.5 * max global fold L2); admission of sequence/pressure features only when stable",
+  "seed": 42,
+  "hashes": {
+    "scripts/run_v610.py": "b23a483085cd90a0dadc9d897e0aa8dcf316b5b7c0ca5fdd9316d2ca2cb40ffa",
+    "experiments/results/V514/feed_verification.csv": "c2183ec3a53d496e8bcecffe760413032bdec0235b9534bf6cb6da7b1e81b369"
+  }
+}

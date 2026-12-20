@@ -3,5 +3,9 @@ pandas==2.3.3
 pyarrow==20.0.0
 scikit-learn==1.7.2
 scipy==1.13.1
+torch==2.16.0
+catboost==1.2.10
+lightgbm==4.7.0
+xgboost==3.2.0
 tqdm==4.67.3
 threadpoolctl==3.6.0

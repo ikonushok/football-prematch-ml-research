@@ -1,0 +1,17 @@
+{
+  "id": "V523",
+  "predecessor": "new experiment: leader robustness (availability shifts, block ablations, input guards)",
+  "hashes": {
+    "scripts/run_v523.py": "6a1fb26c2020ff61d04ca45b0cbc6505eb7d04bbd806f3cb1a737d6e31422676",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "src/match_sequences.py": "942453d3555cb89db96f9c2f8c18514483e7d16b50f4d5235943e236aab39d8d",
+    "src/sequence_count.py": "8836a58f8509d81edc60150144a88408b5f2dc21d0f13ee51be282d883f098c9",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607",
+    "experiments/results/V517/F1.parquet": "d1aaf0ab354e94f0c7b1f3c8557dace8e8d11dd0ba1b728c1388d69284b55837",
+    "experiments/results/V517/F2.parquet": "5a15d9d8c1d1846dd08368161d95412917abd915743dd5466e2dd37f1b7958c0",
+    "experiments/results/V517/F3.parquet": "a4a9f5aa997eda936c7f4cc275b032449155bca18b602c98919b6bade637ebde"
+  },
+  "seed": 42,
+  "epochs": 5,
+  "interpreter": "/Users/bobrsubr/venv/system_of_model_selection/bin/python (torch 2.12.1; all requirements.txt pins match; project .venv intentionally torch-free, torch optional per V517 limits)"
+}

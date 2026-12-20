@@ -1,0 +1,52 @@
+{
+  "id": "V504",
+  "hypothesis": "Five groups of unverified statistic channels (pressure, blocks, defensive load, chance quality, territory) carry predictive signal beyond result-only histories",
+  "baseline": "V517.blend10",
+  "groups": {
+    "pressure": [
+      "sbox",
+      "tbox"
+    ],
+    "blocks": [
+      "sblk"
+    ],
+    "defense": [
+      "clr",
+      "intc",
+      "tack"
+    ],
+    "chances": [
+      "sxgot",
+      "snpxg",
+      "nsh",
+      "nxg"
+    ],
+    "territory": [
+      "poss",
+      "pas"
+    ]
+  },
+  "features": "per channel and side: expanding count/mean, venue-specific mean, EWMA half-life 45d with point-in-time global prior shrinkage; plus own-minus-opponent mean; availability < kickoff only",
+  "variants": [
+    "pressure",
+    "blocks",
+    "defense",
+    "chances",
+    "territory",
+    "union",
+    "minus_<each of five>"
+  ],
+  "learner": "V408R1-style full stack retraining: hist / poisson_glm / median components with equal weights on common base plus event and channel features",
+  "folds": "F1-F3",
+  "availability_hours": 3,
+  "seed": 42,
+  "criteria": "blocked_source: channel semantics and publication times unverified; results research-only, cannot change admissible leader",
+  "budget_seconds": 14400,
+  "hashes": {
+    "scripts/run_v504.py": "823022a39621937627a9f816a8252ae907b6d4357e1c28dd1fa7c78f6a177544",
+    "src/stat_channel_history.py": "9a54430075f76fb8a4140757287e9f375a01187da9533b64a2795175e38f2c06",
+    "scripts/run_v408_v414.py": "dae38999a9ff688e1eea922c7fb7c6bbd9d84f978a6a9cbdd4ae53ff51b3bb82",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  }
+}

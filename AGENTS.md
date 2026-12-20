@@ -35,7 +35,7 @@ When sources conflict, use this precedence:
 4. `docs/code_organization.md`, `docs/validation_protocol.md`,
    `docs/leakage_audit.md`, and `docs/data_dictionary.md` for implementation
    and validation rules;
-5. `docs/roadmap.md`, `experiments/hypotheses.md`, and
+5. `docs/roadmap.md`, `literature/research_hypotheses.md`, and
    `experiments/experiment_log.csv` for planned work and experiment status;
 6. literature reviews and reference repositories as research evidence only.
 

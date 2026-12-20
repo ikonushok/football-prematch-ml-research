@@ -1,0 +1,19 @@
+{
+  "id": "V609",
+  "question": "Does a joint totals model on V608 pressure proxies, split into sides by leader shares, beat the leader on sums without side losses above 5%?",
+  "baseline": "V605.fixed_blend",
+  "variants": [
+    "totals_only",
+    "totals_blend10",
+    "totals_blend20"
+  ],
+  "folds": "F1-F3",
+  "fitting": "Poisson GLM per fold, train = availability strictly before fold start; imputation and standardization fitted on train only",
+  "criteria": "paired 30-ratio score vs leader below one becomes leader; roadmap criterion: gain on sums without side losses above 5%; uncertainty descriptive",
+  "seed": 42,
+  "hashes": {
+    "scripts/run_v608_v609.py": "d6e775b4393c014aa3def7e8b48f783fa95b776261572e2363ad075397e8d270",
+    "src/stat_channel_history.py": "9a54430075f76fb8a4140757287e9f375a01187da9533b64a2795175e38f2c06",
+    "src/count_distributions.py": "e7cb316ebf427fbaad16fa56657bf5adeccadd30ddd3e3918cfc0d570573b7a8"
+  }
+}

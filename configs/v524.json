@@ -1,0 +1,16 @@
+{
+  "id": "V524",
+  "predecessor": "new experiment: two clean autonomous leader runs with full hashing",
+  "hashes": {
+    "scripts/run_v524.py": "e07ee0bd17c2130866b049573d5a7f4b8e003905c73b2510ea60e789562ed475",
+    "scripts/run_v524_clean.py": "23bc453a4d66d69208ed3bdc773fecbe54e22d104906a9eacc4629122605c0fa",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "src/match_sequences.py": "942453d3555cb89db96f9c2f8c18514483e7d16b50f4d5235943e236aab39d8d",
+    "src/sequence_count.py": "8836a58f8509d81edc60150144a88408b5f2dc21d0f13ee51be282d883f098c9",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  },
+  "seed": 42,
+  "epochs": 5,
+  "runs": 2,
+  "interpreter": "/Users/bobrsubr/venv/system_of_model_selection/bin/python (torch 2.12.1; all requirements.txt pins match; project .venv intentionally torch-free, torch optional per V517 limits)"
+}

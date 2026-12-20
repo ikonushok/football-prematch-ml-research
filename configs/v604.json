@@ -1,0 +1,19 @@
+{
+  "id": "V604",
+  "question": "Does the frozen leader V605.fixed_blend reproduce its development-period ranking on the untouched December 2025 holdout (one-shot)?",
+  "baseline": "V605.fixed_blend",
+  "controls": [
+    "V517.blend10",
+    "R11C.corrected"
+  ],
+  "evaluation": "December 2025 core matches only (2211), one-shot per docs/v603_protocol.md; no refit, no December-driven decisions afterwards",
+  "fitting": "all fits use availability_time < 2025-12-01; ensemble weights and correction coefficients fitted on F3-period data exactly as in development",
+  "availability_contract": "attach_fixed_result_availability(delay_hours=3), conservative lag already used by the frozen pipeline; owner decision 2026-12-20 admits completed-match data from match end, so 3h is a safe superset",
+  "seed": 42,
+  "criteria": "descriptive one-shot: report 30-ratio score of leader and controls plus paired bootstrap CIs; December is spent after this run and never used for leader selection",
+  "budget_seconds": 5400,
+  "hashes": {
+    "scripts/run_v604.py": "5622e937e1cc28626344018e0b6d4f8961ccd346ca643a53d4902b9984fd63a0",
+    "docs/v603_protocol.md": "ea201a2d4a939109821fd383a6231039a4e9530b684885a644de495418d1762f"
+  }
+}

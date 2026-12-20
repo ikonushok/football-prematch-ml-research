@@ -15,7 +15,7 @@
 | Индивидуальные обзоры | `literature/reviews/` | выполнено |
 | Консолидированный обзор | `literature/literature_review.md` | выполнено |
 | Сравнительная матрица | `docs/method_comparison.md` | выполнено |
-| Гипотезы, источники, проверки | `literature/research_hypotheses.md`, `experiments/hypotheses.md` | выполнено |
+| Гипотезы, источники, проверки | `literature/research_hypotheses.md` | выполнено |
 | Методология | `docs/methodology.md` | выполнено |
 | Организация кода и трёх notebooks | `docs/code_organization.md` | выполнено |
 | Validation protocol | `docs/validation_protocol.md` | выполнено |

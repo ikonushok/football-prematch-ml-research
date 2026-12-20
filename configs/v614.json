@@ -1,0 +1,12 @@
+{
+  "id": "V614",
+  "question": "How do the nearest historical candidates (V517.blend10, V508W.fixed01, V417S1.eps1e5) score against the current leader V605.fixed_blend under the paired bootstrap protocol on identical folds and match IDs?",
+  "baseline": "V605.fixed_blend",
+  "scope": "diagnostic only; no model fitting; no leader selection (launch-incumbent rule preserved)",
+  "folds": "F1-F3",
+  "criteria": "paired 30-ratio bootstrap score, block_days 7/14/28; outcome never changes the leader retroactively",
+  "seed": 42,
+  "hashes": {
+    "scripts/run_v614.py": "dec66cb1e2b3951d91780d7786e53c9aa7958c1920ff8dcfb9eeaeb392b0ea13"
+  }
+}

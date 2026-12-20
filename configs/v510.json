@@ -1,0 +1,35 @@
+{
+  "id": "V510",
+  "hypothesis": "Bivariate state-space filtering of home and away goal intensities improves forecasts over independent filtering",
+  "baseline": "V517.blend10",
+  "variants": [
+    "independent",
+    "bivariate"
+  ],
+  "model": "per-team latent (attack, defence) log-states, EKF updates at release, random-walk process noise fitted by filtered log-likelihood per fold; goals and corners filtered separately with base means (1.5/1.2) and (5.0/4.4)",
+  "grid": {
+    "q_a": [
+      0.0005,
+      0.001,
+      0.002,
+      0.004
+    ],
+    "q_d": [
+      0.00025,
+      0.0005,
+      0.001,
+      0.002
+    ],
+    "offdiag": 0.5
+  },
+  "folds": "F1-F3",
+  "availability_hours": 3,
+  "seed": 42,
+  "criteria": "any mean paired 30-score under one changes leader; bootstrap descriptive",
+  "budget_seconds": 7200,
+  "hashes": {
+    "scripts/run_v510.py": "1dd8f0b4ab1e63eec1e063a5908cf48c58716a80327ef0892f0e56e6c25f5b73",
+    "src/state_space_count.py": "5122e72ab65b00b53da48971ddae361c6c15355562af7f51a9c88259d9d8b71a",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  }
+}

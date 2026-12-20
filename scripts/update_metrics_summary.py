@@ -80,12 +80,24 @@ def gain(row):
 
 
 ranked = [(row, gain(row)) for row in rows]
-ranked.sort(key=lambda pair: pair[1] if pair[1] is not None else -float("inf"), reverse=True)
+# Main table: only rows with comparable F1-F3 metrics, sorted by descending
+# gain vs the current leader with the leader pinned first. Registrations
+# without metrics (audits, protocols, blocked sources, decisions, failures)
+# move to a compact secondary table below.
+metric_rows = [(row, g) for row, g in ranked if g is not None]
+plain_rows = [row for row, g in ranked if g is None]
+metric_rows.sort(key=lambda pair: pair[1], reverse=True)
+for i, (row, _) in enumerate(metric_rows):
+    if row["experiment_id"] == leader:
+        metric_rows.insert(0, metric_rows.pop(i))
+        break
 lines = [start, f"**Лидер F1–F3 при +3 ч — {leader} `{variant}`.**", "",
+         "Сравнение предиктивных метрик на фолдах F1–F3. Регистрации без метрик",
+         "(воспроизводимость, аудиты, протоколы, блокировки, решения) — во второй таблице ниже.", "",
          f"| Эксперимент | К лидеру {leader}, % | Парный выигрыш к лидеру на момент запуска | Статус при регистрации | Набор признаков / параметры | " + " | ".join(labels) + " | Время, с | Артефакт |",
          "|---|---:|---|---|---|" + "---:|" * 11 + "---|"]
-for row, improvement in ranked:
-    display = "—" if improvement is None else f"{improvement:.6f}"
+for row, improvement in metric_rows:
+    display = f"{improvement:.6f}"
     eid = row["experiment_id"]
     status = statuses.get(row["status"], row["status"])
     if status == "not_applicable_no_independent_holdout":
@@ -100,6 +112,23 @@ for row, improvement in ranked:
         description += "; " + row["hyperparameters"]
     lines.append("| " + " | ".join([escape(eid), display, paired.get(eid, "—"), escape(status), escape(description),
                                      *vals, (f"{float(row['runtime_seconds']):.3f}" if row.get("runtime_seconds") else "—"), link]) + " |")
+lines += ["", "### Регистрации без метрик F1–F3", "",
+          "Воспроизводимость, аудиты доступности, протоколы, заблокированные источники,",
+          "решения о выпуске и failed-запуски. Метрики по контракту не измерялись.", "",
+          "| Эксперимент | Статус | Назначение | Время, с | Артефакт |", "|---|---|---|---:|---|"]
+for row in plain_rows:
+    eid = row["experiment_id"]
+    status = statuses.get(row["status"], row["status"])
+    if status == "not_applicable_no_independent_holdout":
+        status = "нет независимой выборки"
+    if eid in superseded:
+        status = "архив · время событий"
+    artifact = row.get("artifact", "")
+    link = f"[результат]({artifact.removeprefix('experiments/')})" if artifact else "—"
+    description = row.get("feature_set") or "—"
+    lines.append("| " + " | ".join([escape(eid), escape(status), escape(description),
+                                     (f"{float(row['runtime_seconds']):.3f}" if row.get("runtime_seconds") else "—"),
+                                     link]) + " |")
 lines.append(end)
 block = "\n".join(lines)
 text = summary.read_text()

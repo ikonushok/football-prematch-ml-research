@@ -1,0 +1,29 @@
+{
+  "id": "V505",
+  "hypothesis": "Attack-defense interaction terms add signal beyond additive team strengths",
+  "baseline": "V517.blend10",
+  "variants": [
+    "additive (GLM)",
+    "pairs (GLM + preset attack*defence products)",
+    "nonlinear (HistGBDT Poisson, same inputs)"
+  ],
+  "channels": [
+    "goals",
+    "xg",
+    "shots",
+    "sot",
+    "corners"
+  ],
+  "features": "result-only base plus V311 mean/shrink aggregates; pairs = home attack statistic times away defence statistic per channel and smoothing",
+  "folds": "F1-F3",
+  "availability_hours": 3,
+  "seed": 42,
+  "criteria": "same IDs and masks; any mean paired 30-score under one changes leader; bootstrap descriptive",
+  "budget_seconds": 7200,
+  "hashes": {
+    "scripts/run_v505.py": "8d789cbe0d6f040262ec86cf60905e2a4bf1aab6a96fe13541fcd36a2f3def4b",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607",
+    "experiments/results/V311/history/summary.parquet": "b6c02d6b9249ac82301491dfd94e75d96045413d0f55d32b49bbc206c60ea53d"
+  }
+}

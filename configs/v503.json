@@ -1,0 +1,31 @@
+{
+  "id": "V503",
+  "hypothesis": "Coverage (presence indicators) carries part of the signal of numeric history aggregates; comparing encodings on identical rows separates coverage effect from content effect",
+  "baseline": "V517.blend10",
+  "variants": [
+    "numeric",
+    "presence",
+    "both"
+  ],
+  "encoding": {
+    "presence": "count columns -> (x > 0); mean/ewma/elo columns -> isfinite(x); constant indicators dropped",
+    "both": "numeric columns plus all non-constant presence indicators"
+  },
+  "learner": "sklearn PoissonRegressor alpha=0.01 max_iter=400 tol=1e-6, median imputation and standard scaling fit on each fold training rows; identical learner, rows and masks for every encoding",
+  "slices": [
+    "full sample",
+    "home_history_matches < 5",
+    "5-19",
+    ">= 20"
+  ],
+  "folds": "F1-F3",
+  "availability_hours": 3,
+  "seed": 42,
+  "criteria": "same IDs and masks across encodings; any mean paired 30-score under one changes leader; bootstrap descriptive",
+  "budget_seconds": 7200,
+  "hashes": {
+    "scripts/run_v503.py": "5c8f515c21ad88a66267edab0ae6885872c8e5cdc1956c03168be762f953efea",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607"
+  }
+}

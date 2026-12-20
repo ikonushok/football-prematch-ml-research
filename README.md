@@ -1,19 +1,56 @@
 # football-prematch-ml-research
 Reproducible pre-match football forecasting with point-in-time feature engineering, multi-source event analysis, temporal validation and probabilistic count modeling.
 
+## Итоговое решение
+
+- **Модель:** V605.fixed_blend — смесь 0,8·V517.blend10 + 0,1·V408R1.activity + 0,1·V409R1.without_league.
+- **Реализация:** [src/v6_release.py](src/v6_release.py) (`solve_v6`); ноутбук вызывает её поэтапно.
+- **Финальный ноутбук:** [final_solution_v2.ipynb](notebooks/final_solution_v2.ipynb) — выполняется сверху вниз, в последней ячейке пишет `predictions_spring.parquet`; резервный R11C-путь сохранён флагом `RESERVE`.
+- **Отчёт о решении для заказчика:** [customer_report.html](customer_report.html) — наглядный, со схемами и глоссарием (открывается в браузере).
+
 ## Текущий статус
 
-Roadmap v2 завершена. [Roadmap v3](docs/roadmap_v3.md) закрыта по V336 с двумя ограничениями. [Лидер v3 V321.joint](docs/research_report.md) выиграл 0,0582% к R11C на F1–F3. Внешний календарь не подтверждён, независимой оценки нет. Ноутбук v2 использует R11C, резерв E013. [Краткий отчёт](docs/solution_report_v2.md) · [Таблица экспериментов](experiments/metrics_summary.md) · [Аудит источников](docs/external_sources_e010.md).
+### Roadmap v6 — выполнена целиком, 20 декабря 2026 (V601–V613)
 
-[Roadmap v4](docs/roadmap_v4.md) прошла повторный аудит. Лидер разработки — V508W.fixed01. Его выигрыш к V509.blend10 — 0,000124% на F1–F3, интервал включает отсутствие выигрыша. V509 и V417S1 сохранены как близкие варианты. V520 исключён из допуска до подтверждения доступности использованной статистики. V408–V414 частичны, V415–V417 требуют повторного выполнения, V418 заблокирован. [Аудит и план v5](docs/roadmap_v5.md).
+- **Допуск данных.** Решением владельца статистика сыгранных матчей доступна с момента окончания матча; HOLD по L18 снят.
+- **Лидер разработки и выпуска — V605.fixed_blend:** +0,0196% к V517.blend10 на фолдах F1–F3. Независимая декабрьская проверка V604 (2211 матчей) рейтинг подтвердила: 0,999495 против V517, 0,999837 против R11C.
+- **Отрицательные ветки:** V606 (неиспользованные каналы статистики), V607 (мультитаск с xG), V609 (модель тоталов). V610 допустила серии и профили feed-1. Внешние данные — V611, blocked_source.
+- **Решение V612 — PORT:** ноутбук переведён на `src/v6_release.solve_v6`, декабрьский replay совпал с V604 бит-в-бит, контракт выхода проверен.
+- **Весенние данные (01.03–31.05.2026):** заказчик кладёт их в `data/spring/` и выполняет ноутбук самостоятельно — это его проверка решения; в исследовании эти данные не участвуют и не ожидаются. Готовность ноутбука подтверждена декабрьским replay.
 
-## Запуск v2
+Ссылки: [Итоги v6](docs/roadmap_v6.md#исполнение-v6) · [Запись V612](experiments/results/V612/run_status.json) · [Таблица экспериментов](experiments/metrics_summary.md)
 
-Установить зависимости из [requirements.txt](requirements.txt) в окружение Python 3.11. Для проверки нужны исторические файлы в `data/` и весенние файлы того же формата в `data/spring/`. Запустить ячейки финального ноутбука по порядку из корня проекта или каталога `notebooks/`. В последней ячейке записывается `predictions_spring.parquet` в корень проекта. Сетевые подключения и каталог экспериментов для прогноза не нужны. Доступность результатов через три часа остаётся модельным допущением.
+### Roadmap v5 — выполнена целиком, 20 декабря 2026 (V503–V525)
 
-- [take_home.ipynb](notebooks/take_home.ipynb) — неизменённый исходный пример.
+- **Лидер разработки — V517.blend10:** смесь V508W.fixed01 (90%) и рекуррентной модели по выпущенным последовательностям (10%); контроль V508W.fixed01; резерв с условиями переключения зафиксирован в V523.
+- **Ни одна ветка v5 не превзошла лидера:** state-space EKF 1,2356; отбор/бюджет 1,0123; ансамбли участников 1,00019; мультитаск с xG 1,0122 (partial); ритм 1,0129–1,0154; внешний календарь V522 — blocked_source.
+- Устойчивость лидера (V523) и два бит-в-бит чистых автономных запуска (V524) подтверждены.
+- **Решение о выпуске V525 — HOLD:** независимого периода оценки нет, ноутбук не менялся.
+
+Ссылки: [Итоги v5](docs/roadmap_v5.md#исполнение-v5) · [Запись V525](experiments/results/V525/run_status.json)
+
+### Roadmap v2–v4 (история)
+
+- **v2 завершена; v3** закрыта по V336 с двумя ограничениями: лидер v3 V321.joint выиграл 0,0582% к R11C на F1–F3, внешний календарь не подтверждён, независимой оценки нет. См. [Roadmap v3](docs/roadmap_v3.md) и [исследовательский отчёт](docs/research_report.md).
+- **v4** прошла повторный аудит: V520 исключён из допуска, V408–V414 частичны, V415–V417 требовали повторного выполнения, V418 заблокирован. См. [Roadmap v4](docs/roadmap_v4.md) и [Аудит и план v5](docs/roadmap_v5.md).
+- Дополнительно: [Краткий отчёт](docs/solution_report_v2.md) · [Аудит источников](docs/external_sources_e010.md).
+
+## Запуск
+
+1. Установить зависимости из [requirements.txt](requirements.txt) в окружение Python 3.11.
+2. Проверить наличие входных данных:
+   - исторические файлы в `data/`;
+   - весенние файлы того же формата в `data/spring/` (их кладёт заказчик при оценке);
+   - четыре замороженных кэша метавесов в `experiments/results/` (V303/full/F3, V403/outer_F3, V408R1/components/activity/F3, V409R1/components/without_league/F3 — их sha256 зафиксированы в [записи V612](experiments/results/V612/run_status.json)).
+3. Запустить ячейки [финального ноутбука](notebooks/final_solution_v2.ipynb) по порядку из корня проекта или каталога `notebooks/`. В последней ячейке записывается `predictions_spring.parquet` в корень проекта.
+
+Сетевые подключения не нужны. Доступность результатов через три часа остаётся модельным допущением.
+
+### Ноутбуки
+
+- [take_home.ipynb](notebooks/take_home.ipynb) — неизменённый исходный пример заказчика.
 - [data_audit_v2.ipynb](notebooks/data_audit_v2.ipynb) — аудит данных.
-- [final_solution_v2.ipynb](notebooks/final_solution_v2.ipynb) — зафиксированное решение R11C.
+- [final_solution_v2.ipynb](notebooks/final_solution_v2.ipynb) — выпуск v6, лидер V605.fixed_blend (`src/v6_release.py`); резервный R11C-путь сохранён флагом `RESERVE`.
 
 Для технической проверки без весенних данных предусмотрен `python scripts/verify_notebook_v2.py`. Он использует временную папку и синтетические матчи. Итоговые прогнозы работодателя при этом не создаются.
 
@@ -26,7 +63,7 @@ Roadmap v2 завершена. [Roadmap v3](docs/roadmap_v3.md) закрыта �
 - [Исходное тестовое задание](docs/test_assignment.md)
 - [Аудит проекта](docs/project_audit.md)
 - [Организация кода, `notebooks/`, `src/` и `scripts/`](docs/code_organization.md)
-- [Дорожная карта v2](docs/roadmap_v2.md) · [Предыдущая версия](docs/roadmap.md)
+- [Дорожная карта v6](docs/roadmap_v6.md) · [v5](docs/roadmap_v5.md) · [v2](docs/roadmap_v2.md) · [Предыдущая версия](docs/roadmap.md)
 - [Итоговый исследовательский отчёт](docs/research_report.md)
 
 ### Методология и контроль качества
@@ -42,8 +79,7 @@ Roadmap v2 завершена. [Roadmap v3](docs/roadmap_v3.md) закрыта �
 ### Литература и эксперименты
 
 - [Консолидированный обзор литературы и репозиториев](literature/literature_review.md)
-- [Исследовательские гипотезы](literature/research_hypotheses.md)
-- [План проверки экспериментов](experiments/hypotheses.md)
+- [Исследовательские гипотезы и их итоговые вердикты](literature/research_hypotheses.md)
 - [Реестр экспериментов и метрик](experiments/experiment_log.csv)
 - [Краткая таблица метрик экспериментов](experiments/metrics_summary.md)
 

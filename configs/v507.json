@@ -1,0 +1,24 @@
+{
+  "id": "V507",
+  "hypothesis": "Coupling goal predictions with fractional xG and shot channels in one multi-task quasi-deviance model improves goal forecasts",
+  "baseline": "V517.blend10",
+  "variants": [
+    "goals_only (1,0,0)",
+    "goals_xg (1,1,0)",
+    "goals_xg_shots (1,1,1)"
+  ],
+  "loss": "sum of scale-normalized Poisson quasi-deviances per channel with per-row availability masks; xG quasi-deviance handles y=0 exactly (term 2*mu)",
+  "features": "result-only base plus mean xg and shots histories; corner GLM identical across variants",
+  "folds": "F1-F3",
+  "availability_hours": 3,
+  "seed": 42,
+  "criteria": "status partial: xG and shot publication times unverified, so not eligible for leader change",
+  "budget_seconds": 3600,
+  "hashes": {
+    "scripts/run_v507.py": "e1d4bae421ce06ec4a6258babcae62b8ad6567210e5fe9968649b8c907dfa615",
+    "src/multitask_poisson.py": "2da15206fccdf9072d9a3b7d7ac6def7b9419e4e1415ee5c352435dea8b98f3e",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607",
+    "experiments/results/V311/history/summary.parquet": "b6c02d6b9249ac82301491dfd94e75d96045413d0f55d32b49bbc206c60ea53d"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "V605",
+  "question": "Do V520 activity/opponent branch stacks still add complementary signal under current leader V517.blend10?",
+  "baseline": "V517.blend10",
+  "own_base": "V417S1.eps1e5",
+  "variants": [
+    "opponent_stack",
+    "joint_stack",
+    "fixed_blend",
+    "leader_blend10"
+  ],
+  "folds": "F1-F3",
+  "inner": "V403 prior-month predictions, branch weights trained only before that month; meta weights fitted on preceding month",
+  "seed": 42,
+  "criteria": "paired 30-ratio score vs V517.blend10 below one becomes leader; vs-own-base reported separately; uncertainty descriptive",
+  "budget_seconds": 600,
+  "availability_contract": "owner decision 2026-12-20: completed-match data available from match end; V520 branch inputs admitted",
+  "hashes": {
+    "scripts/run_v605.py": "73b5601d5d218b636397cf9fa4e66907f251b878e48d923fb105157b2452cef0",
+    "src/v3_blend.py": "664c422ab4362cf6b39f87081c7780593618da55687b539ba6a2815c3bb6c33e",
+    "experiments/results/V403/inner_F1.parquet": "6b539195dff294bf35009090fc61fc4dda2d2b9f6532af722131cfb60b0b4f1b",
+    "experiments/results/V403/inner_F2.parquet": "aaebc9dd505ab6037cdf9a3c729a7d6baac9921983664438b67c38a8e1e5073e",
+    "experiments/results/V403/inner_F3.parquet": "bbf8f3702484537000444d592924079ebf40160c42530cc904916a46d1ac1bca",
+    "experiments/results/V408R1/components/activity/F0.parquet": "0b297209ce60a42bde4acae87e8fe78be21362b040e45a1628ef02b6691c1010",
+    "experiments/results/V408R1/components/activity/F1.parquet": "c736c358b4d4b59bab052f3a043acf1165cc5260e11b200e01819207ad883e17",
+    "experiments/results/V408R1/components/activity/F2.parquet": "691980cc5ae9b392b416b982bf7c25f8193a49d769ea689503c1dade8c189f1b",
+    "experiments/results/V409R1/components/without_league/F0.parquet": "54fd91ca3da91f3a58ad27120fe0bbab2c8492f555f4ccf7ad62228c2e697b88",
+    "experiments/results/V409R1/components/without_league/F1.parquet": "7b0450c9c4ebb21e4dc37ed2c3e3029b5491e048a2240a3c55d61cb5e8c61897",
+    "experiments/results/V409R1/components/without_league/F2.parquet": "77b04445f099db958a18baabb5c3c3d577c69ddb14330b28d315d6acd2e1f067",
+    "experiments/results/V417S1/F1.parquet": "4474347dd2d72674abc9a6d8bcd499134102c6427fe09722ebdaf6aff456c19c",
+    "experiments/results/V417S1/F2.parquet": "da28fccfc7112615846d3031319ca345db829f020eda33c556b0973ef0f3759a",
+    "experiments/results/V417S1/F3.parquet": "d934c5c22e21769829ab34559ead493a267c6475716f82962d1634b039506fd7",
+    "experiments/results/V517/F1.parquet": "d1aaf0ab354e94f0c7b1f3c8557dace8e8d11dd0ba1b728c1388d69284b55837",
+    "experiments/results/V517/F2.parquet": "5a15d9d8c1d1846dd08368161d95412917abd915743dd5466e2dd37f1b7958c0",
+    "experiments/results/V517/F3.parquet": "a4a9f5aa997eda936c7f4cc275b032449155bca18b602c98919b6bade637ebde"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "V514",
+  "hypothesis": "Event feeds are internally consistent between train and evaluation periods under train-only vocabularies",
+  "checks": [
+    "pre-kickoff coverage",
+    "out-of-vocabulary share of evaluation events",
+    "top-100 code frequency correlation train vs eval",
+    "bigram transition L2 distance over first-128 train vocabulary"
+  ],
+  "feeds": [
+    "feed1",
+    "feed2",
+    "feed3"
+  ],
+  "folds": "F1-F3",
+  "seed": 42,
+  "budget_seconds": 7200,
+  "hashes": {
+    "scripts/run_v514.py": "22e46b293330e1857b5a2b68c493e3b982f28460cb88082bd17638b8cc46ad0b",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607",
+    "experiments/results/V302/feed1.npz": "24e34ba1d16b953f95b69d352e16b0021b17c7adbd4186c5d5375c4e34f42a80",
+    "experiments/results/V302/feed2.npz": "7cdfb9c950d4fba96a1efecc4a74e5035008cf5702a714660c8cd387c83d9b80",
+    "experiments/results/V302/feed3.npz": "e4bcd46993471b2d28c90f87701b9a5ac72c62f16f976d780717bb172c8ffb76"
+  }
+}

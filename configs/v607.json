@@ -1,0 +1,23 @@
+{
+  "id": "V607",
+  "question": "Does multitask coupling of goals with fractional xG and shots help under admitted availability?",
+  "baseline": "V605.fixed_blend",
+  "own_base": "goals_only",
+  "variants": [
+    "goals_only",
+    "goals_xg",
+    "goals_xg_shots"
+  ],
+  "folds": "F1-F3",
+  "seed": 42,
+  "criteria": "paired 30-ratio score vs leader below one becomes leader; vs-own-base reported separately",
+  "budget_seconds": 300,
+  "availability_contract": "owner decision 2026-12-20 (docs/availability_ledger.md)",
+  "prediction_source": "V507R4 stored predictions (leader-independent), hashes verified",
+  "hashes": {
+    "scripts/run_v607.py": "b83267e698d8b88c798a2b8abc12a1e590226d031fe6c806f9475480e34f6408",
+    "experiments/results/V507R4/F1.parquet": "30e96f897c18eb0fda6ad07272c0f0930e4ffb882ffc93744b77f33fb766f633",
+    "experiments/results/V507R4/F2.parquet": "265b3e9e5ef7e21836113c30afc6f3523eaaf85594248855d2b9de943eeb0807",
+    "experiments/results/V507R4/F3.parquet": "bf411f534e96795d06787aa51cb60e8860760cfb1c3ec65947c1940134d993a1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "V518",
+  "predecessor": "new experiment: temporal feature selection and budget curves on inner windows",
+  "hashes": {
+    "scripts/run_v518.py": "7295ca5afbdaf90c43b51b9dc993fba8fc806337db1fa3d9a64a1c22153d646f",
+    "src/final_history.py": "b595010916cdbb31282c27f8d483c7f88a79ec12e9ce625dabfc3e7485996962",
+    "experiments/results/V302/matches.parquet": "915be90811db5a4b4b034b9bb47c411658a9024b360456e9c25452af10472607",
+    "experiments/results/V311/history/summary.parquet": "b6c02d6b9249ac82301491dfd94e75d96045413d0f55d32b49bbc206c60ea53d"
+  },
+  "budgets": [
+    30,
+    60,
+    120,
+    240
+  ],
+  "topk": [
+    10,
+    20,
+    40
+  ],
+  "seed": 42
+}
