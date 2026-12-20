@@ -5,9 +5,23 @@ Reproducible pre-match football forecasting with point-in-time feature engineeri
 
 - **Модель:** V605.fixed_blend — смесь 0,8·V517.blend10 + 0,1·V408R1.activity + 0,1·V409R1.without_league.
 - **Реализация:** [src/v6_release.py](src/v6_release.py) (`solve_v6`); ноутбук вызывает её поэтапно.
-- **Финальный ноутбук:** [final_solution_v2.ipynb](notebooks/final_solution_v2.ipynb) — выполняется сверху вниз, в последней ячейке пишет `predictions_spring.parquet`; резервный R11C-путь сохранён флагом `RESERVE`.
+- **Финальный ноутбук:** [final_solution_v2.ipynb](notebooks/final_solution_v2.ipynb) — выполняется сверху вниз, в последней ячейке пишет `predictions_spring.parquet`.
 - **Отчёт о решении для заказчика:** [customer_report.html](customer_report.html) — наглядный, со схемами и глоссарием (открывается в браузере).
 - **Ретроспектива исследования:** [«Ограничения и уроки»](docs/research_report.md#ограничения-и-уроки) — количественная таблица «прирост vs. цена в экспериментах» и выводы по логике отбора моделей.
+
+### Как строится прогноз
+
+До начала матча пуассоновская регрессия оценивает ожидаемое число голов и угловых каждой команды. Градиентный бустинг, включая CatBoost, учитывает сочетания признаков, например форму команды и силу соперника. Рекуррентная нейросеть GRU учитывает порядок предыдущих матчей. Итоговый прогноз объединяет три ветки с фиксированными весами.
+
+```mermaid
+flowchart TD
+    H["История, доступная до начала матча"] --> A["Основной ансамбль с регрессией, бустингом и GRU"]
+    H --> B["Ветка с признаками активности команд"]
+    H --> C["Ветка без дополнительных поправок на лигу"]
+    A -->|80%| P["Голы и угловые отдельно для хозяев и гостей"]
+    B -->|10%| P
+    C -->|10%| P
+```
 
 ## Текущий статус
 
@@ -38,22 +52,31 @@ Reproducible pre-match football forecasting with point-in-time feature engineeri
 
 ## Запуск
 
-1. Установить зависимости из [requirements.txt](requirements.txt) в окружение Python 3.11.
-2. Проверить наличие входных данных:
-   - исторические файлы в `data/`;
-   - весенние файлы того же формата в `data/spring/` (их кладёт заказчик при оценке).
-     Обязательны `core_matches.parquet` и `open_matches.parquet`; `feed1_events.parquet` опционален
-     (без него признаки ленты аккуратно уходят в NaN-фолбэк); feed2/feed3 конвейер не читает;
-   - четыре замороженных кэша метавесов в `experiments/results/` (V303/full/F3, V403/outer_F3, V408R1/components/activity/F3, V409R1/components/without_league/F3 — их sha256 зафиксированы в [записи V612](experiments/results/V612/run_status.json)).
-3. Запустить ячейки [финального ноутбука](notebooks/final_solution_v2.ipynb) по порядку из корня проекта или каталога `notebooks/`. В последней ячейке записывается `predictions_spring.parquet` в корень проекта.
+Из корня клонированного репозитория в окружении Python 3.11 выполните:
 
-Сетевые подключения не нужны. Доступность результатов через три часа остаётся модельным допущением.
+```bash
+python -m pip install -r requirements.txt
+mkdir -p data/spring
+```
+
+| Куда положить | Какие файлы |
+| --- | --- |
+| `data/` | Исходные исторические файлы задания. Для обучения используются `core_matches.parquet`, `open_matches.parquet` и `feed1_events.parquet`. |
+| `data/spring/` | Данные за 01.03–31.05.2026 в формате задания. Обязательны `core_matches.parquet` и `open_matches.parquet`. Если доступен весенний `feed1_events.parquet`, положите его сюда же. |
+
+Четыре таблицы исторических прогнозов для подбора весов ансамбля поставляются в `experiments/results/` вместе с кодом.
+
+Откройте [final_solution_v2.ipynb](notebooks/final_solution_v2.ipynb) в Jupyter или IDE, выберите ядро установленного окружения Python 3.11 и выполните **Restart Kernel and Run All**. Во время выполнения доступ к сети не требуется.
+
+**Результат весенней проверки** — `predictions_spring.parquet` в корне проекта. Последняя ячейка записывает и проверяет файл: по одной строке на каждый весенний `match_id` и четыре прогноза — `home_goals`, `away_goals`, `home_corners`, `away_corners`.
+
+Если отсутствует `data/spring/core_matches.parquet`, ноутбук автоматически выполнит декабрьскую самопроверку и запишет `outputs/december_replay_predictions.parquet`. Если вы ожидали весенний результат, проверьте расположение весенних файлов и повторите **Run All**.
 
 ### Ноутбуки
 
 - [take_home.ipynb](notebooks/take_home.ipynb) — неизменённый исходный пример заказчика.
 - [data_audit_v2.ipynb](notebooks/data_audit_v2.ipynb) — аудит данных.
-- [final_solution_v2.ipynb](notebooks/final_solution_v2.ipynb) — выпуск v6, лидер V605.fixed_blend (`src/v6_release.py`); резервный R11C-путь сохранён флагом `RESERVE`.
+- [final_solution_v2.ipynb](notebooks/final_solution_v2.ipynb) — выпуск v6, лидер V605.fixed_blend (`src/v6_release.py`).
 
 Для технической проверки без весенних данных предусмотрен `python scripts/verify_notebook_v2.py`. Он использует временную папку и синтетические матчи. Итоговые прогнозы работодателя при этом не создаются.
 
